@@ -62,3 +62,6 @@ CLAUDE.md
 *.png
 # Allow PNG files inside public (assets needed for the site)
 !public/**/*.png
+
+# wrangler local cache
+.wrangler/

@@ -62,6 +62,7 @@ const contactSchema = z.object({
   department: z.string().min(1, 'Please select a department'),
   product: z.string().optional(),
   message: z.string().min(10, 'Message must be at least 10 characters'),
+  botcheck: z.boolean().optional(),
 })
 
 type ContactForm = z.infer<typeof contactSchema>
@@ -81,14 +82,37 @@ export default function ContactPage() {
   })
 
   const onSubmit = async (data: ContactForm) => {
+    // Hidden honeypot field: real visitors never tick it, spam bots often do
+    if (data.botcheck) return
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
+    if (!accessKey) {
+      console.error('NEXT_PUBLIC_WEB3FORMS_KEY is not set, so the contact form cannot send')
+      setSubmitStatus('error')
+      return
+    }
+
     try {
-      // POST to API route (placeholder)
-      const res = await fetch('/api/contact', {
+      // Web3Forms emails each submission to the address tied to the access key
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Website inquiry: ${data.department}${data.product ? ` (${data.product})` : ''} from ${data.company}`,
+          from_name: 'Hema Pharma Website',
+          replyto: data.email,
+          name: data.name,
+          email: data.email,
+          company: data.company,
+          country: data.country,
+          department: data.department,
+          product: data.product || '-',
+          message: data.message,
+        }),
       })
-      if (res.ok) {
+      const result = await res.json().catch(() => ({}))
+      if (res.ok && result.success) {
         setSubmitStatus('success')
         reset()
       } else {
@@ -193,6 +217,8 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                    {/* Honeypot for spam bots, hidden from people and screen readers */}
+                    <input type="checkbox" {...register('botcheck')} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                     {submitStatus === 'error' && (
                       <div className="flex items-center gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700">
                         <AlertCircle className="h-4 w-4 shrink-0" />
