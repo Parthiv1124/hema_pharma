@@ -32,3 +32,4 @@ Cloudflare dashboard → Workers & Pages → Create → Import a repository → 
 - Build variable: `NEXT_PUBLIC_WEB3FORMS_KEY`
 
 `wrangler.jsonc` serves `./out`. Security headers live in `public/_headers`.
+`worker/index.js` adds byte-range support for `/videos/*`, which Safari needs to play video.
