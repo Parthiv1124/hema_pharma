@@ -12,12 +12,12 @@ export function HeroHome() {
     <div className='min-h-screen bg-navy-950'>
       <ScrollExpandMedia
         mediaType='video'
-        mediaSrc='/videos/hallway.mp4'
-        bgImageSrc='/images/hero-back.png'
+        mediaSrc='/videos/facility.mp4'
+        posterSrc='/images/facility-poster.jpg'
+        bgImageSrc='/images/hero-reactors.webp'
         title='Unwavering Quality, Unmatched Consistency'
         date='WHO-GMP Certified API Manufacturer'
         scrollToExpand='Scroll to Explore'
-        textBlend
       />
     </div>
   )
