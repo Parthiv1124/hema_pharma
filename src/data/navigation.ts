@@ -21,7 +21,7 @@ export const mainNavigation: NavItem[] = [
 export const footerQuickLinks: NavItem[] = [
   { label: 'About Us', href: '/about' },
   { label: 'Products', href: '/products' },
-  { label: 'Manufacturing', href: '/manufacturing' },
+  { label: 'Manufacturing', href: '/infrastructure' },
   { label: 'Quality Assurance', href: '/quality' },
   { label: 'Research & Development', href: '/research' },
   { label: 'Global Reach', href: '/global-reach' },

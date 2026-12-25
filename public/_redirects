@@ -110,6 +110,10 @@
 /leadership /about/ 301
 /leadership/ /about/ 301
 
+# Manufacturing has no page of its own yet
+/manufacturing /infrastructure/ 301
+/manufacturing/ /infrastructure/ 301
+
 # Product pages removed to match the November 2026 brochure
 /products/aceclofenac /products/ 301
 /products/aceclofenac/ /products/ 301
