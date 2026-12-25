@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
-import { Montserrat } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import './globals.css'
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+// Montserrat (SIL Open Font License), kept in the repo so builds don't depend on Google Fonts
+const montserrat = localFont({
+  src: './fonts/montserrat-latin.woff2',
+  weight: '300 800',
   variable: '--font-montserrat',
   display: 'swap',
 })

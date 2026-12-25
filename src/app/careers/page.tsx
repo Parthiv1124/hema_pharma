@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import {
   ChevronRight, GraduationCap, Heart, TrendingUp, Users,
-  Globe, Shield, Mail, ArrowRight
+  Globe, Shield, Mail, ArrowRight, Briefcase
 } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 
@@ -18,6 +18,10 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
     </motion.div>
   )
 }
+
+const HR_EMAIL = 'hr@hemapharma.com'
+
+const openPositions = ['Production Operators', 'Production Officer']
 
 const benefits = [
   { icon: TrendingUp, title: 'Career Growth', description: 'Clear progression paths from entry-level to leadership with mentoring and development programs.' },
@@ -98,6 +102,29 @@ export default function CareersPage() {
             </div>
           </Reveal>
 
+          <Reveal delay={0.1}>
+            <ul className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2">
+              {openPositions.map((position) => (
+                <li key={position} className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-6">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50">
+                    <Briefcase className="h-6 w-6 text-brand-500" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900">{position}</h3>
+                    <a
+                      href={`mailto:${HR_EMAIL}?subject=${encodeURIComponent(`Application: ${position}`)}`}
+                      aria-label={`Apply for ${position}`}
+                      className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+                    >
+                      Apply
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
           <Reveal delay={0.2}>
             <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-gray-200 bg-white p-8 text-center">
               <Mail className="mx-auto h-12 w-12 text-brand-400 mb-4" />
@@ -106,11 +133,11 @@ export default function CareersPage() {
                 Share your resume and a cover letter telling us about your experience and why you&apos;d like to join Hema Pharmaceuticals.
               </p>
               <a
-                href="mailto:careers@hemapharma.com"
+                href={`mailto:${HR_EMAIL}`}
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3 text-base font-semibold text-white transition-all hover:bg-brand-600 hover:shadow-md active:scale-[0.98]"
               >
                 <Mail className="h-4 w-4" />
-                careers@hemapharma.com
+                {HR_EMAIL}
               </a>
             </div>
           </Reveal>
@@ -128,7 +155,7 @@ export default function CareersPage() {
               </p>
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
-                  href="mailto:careers@hemapharma.com"
+                  href={`mailto:${HR_EMAIL}`}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-base font-semibold text-brand-700 transition-all hover:bg-gray-100 hover:shadow-md active:scale-[0.98]"
                 >
                   Apply Now

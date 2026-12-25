@@ -16,7 +16,6 @@ export const mainNavigation: NavItem[] = [
   { label: 'Infrastructure', href: '/infrastructure' },
   { label: 'Quality Assurance', href: '/quality' },
   { label: 'Research & Development', href: '/research' },
-  { label: 'Leadership', href: '/leadership' },
 ]
 
 export const footerQuickLinks: NavItem[] = [
