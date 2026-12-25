@@ -10,5 +10,7 @@
     "html_handling": "auto-trailing-slash",
     // Only videos go through the Worker first (see worker/index.js)
     "run_worker_first": ["/videos/*"]
-  }
+  },
+  // Required by `wrangler preview`, which Cloudflare runs for branches and pull requests
+  "previews": {}
 }
