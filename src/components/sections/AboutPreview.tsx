@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
@@ -48,18 +49,19 @@ function HexImage() {
   return (
     <motion.div className="relative">
       <div
-        className="flex h-[340px] w-[340px] items-center justify-center md:h-[420px] md:w-[420px]"
+        className="relative h-[340px] w-[340px] md:h-[420px] md:w-[420px]"
         style={{
           clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
           background: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%)',
         }}
       >
-        <div className="flex flex-col items-center gap-2 text-[#1d4ed8]">
-          <svg className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
-          </svg>
-          <span className="text-sm font-medium">Facility Image</span>
-        </div>
+        <Image
+          src="/images/facility-exterior.jpg"
+          alt="Hema Pharmaceuticals manufacturing facility in Ankleshwar"
+          fill
+          sizes="(min-width: 768px) 420px, 340px"
+          className="object-cover"
+        />
       </div>
       {/* Gold hex border ring */}
       <svg className="absolute inset-0 h-full w-full pointer-events-none" viewBox="0 0 420 420">
