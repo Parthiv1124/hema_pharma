@@ -78,14 +78,14 @@ export function CTABanner() {
                 Request a Quote
               </Button>
             </Link>
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-white text-white hover:bg-white/10"
-              leftIcon={<FileText className="h-4 w-4" />}
+            <a
+              href="/hema-pharma-brochure.pdf"
+              download="Hema-Pharmaceuticals-Brochure.pdf"
+              className="inline-flex h-13 items-center justify-center gap-2.5 rounded-full border-2 border-white px-6 text-lg font-semibold text-white transition-all duration-200 hover:bg-white/10 active:scale-[0.98] sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
             >
+              <FileText className="h-4 w-4 shrink-0" />
               Download Brochure
-            </Button>
+            </a>
           </motion.div>
         </div>
       </div>
