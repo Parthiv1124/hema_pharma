@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import {
-  ChevronRight, FlaskConical, Microscope, FileText, Timer, TrendingUp, Check
+  ChevronRight, FlaskConical, Microscope, Timer, TrendingUp, Check
 } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
@@ -24,7 +24,6 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
 const rdAreas = [
   { icon: FlaskConical, title: 'Process Development', description: 'Route scouting, optimization, and cost-effective synthesis route identification for new and existing APIs.' },
   { icon: Microscope, title: 'Analytical Method Development', description: 'Development and validation of analytical methods per ICH guidelines for in-house testing and regulatory submissions.' },
-  { icon: FileText, title: 'DMF Filing', description: 'Comprehensive Drug Master File preparation and filing with major regulatory authorities worldwide.' },
   { icon: Timer, title: 'Stability Studies', description: 'ICH-compliant accelerated and long-term stability programs to support shelf-life claims and regulatory approvals.' },
   { icon: TrendingUp, title: 'Scale-Up Optimization', description: 'Systematic transfer of lab-scale processes to pilot and production scale with process analytical technology.' },
 ]
@@ -88,7 +87,7 @@ export default function ResearchPage() {
             <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">Key Focus Areas</h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {rdAreas.map((area, i) => {
               const Icon = area.icon
               return (

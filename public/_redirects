@@ -7,7 +7,7 @@
 /contact-us.html /contact/ 301
 /enquiry.html /contact/ 301
 /infrastructure.html /infrastructure/ 301
-/leadership.html /leadership/ 301
+/leadership.html /about/ 301
 /quality-assurance.html /quality/ 301
 /research.html /research/ 301
 
@@ -105,6 +105,10 @@
 /vonoprazan.html /products/vonoprazan/ 301
 /voriconazole-sterile.html /products/voriconazole-sterile/ 301
 /voriconazole.html /products/voriconazole/ 301
+
+# Leadership page removed
+/leadership /about/ 301
+/leadership/ /about/ 301
 
 # Product pages removed to match the November 2026 brochure
 /products/aceclofenac /products/ 301
