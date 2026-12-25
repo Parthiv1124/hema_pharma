@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import { ChevronRight, Eye, Target, Award, Lightbulb, Shield, Leaf } from 'lucide-react'
@@ -36,10 +36,17 @@ const coreValues = [
 export default function AboutPage() {
   const storyRef = useRef<HTMLElement>(null)
   const storyInView = useInView(storyRef, { once: true, margin: '-10%' })
+  const facilityVideoRef = useRef<HTMLVideoElement>(null)
   const vmRef = useRef<HTMLElement>(null)
   const vmInView = useInView(vmRef, { once: true, margin: '-10%' })
   const valuesRef = useRef<HTMLElement>(null)
   const valuesInView = useInView(valuesRef, { once: true, margin: '-10%' })
+
+  // Play once the section scrolls into view; the still image stays for visitors who prefer reduced motion
+  useEffect(() => {
+    if (!storyInView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    facilityVideoRef.current?.play().catch(() => {})
+  }, [storyInView])
 
   return (
     <main>
@@ -105,13 +112,21 @@ export default function AboutPage() {
               transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="relative"
             >
-              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-brand-100 to-brand-50 overflow-hidden flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="mx-auto h-16 w-16 rounded-full bg-brand-500/10 flex items-center justify-center mb-4">
-                    <Award className="h-8 w-8 text-brand-500" />
-                  </div>
-                  <p className="text-brand-700 font-semibold text-lg">Manufacturing Facility</p>
-                  <p className="text-brand-500 text-sm mt-1">Ankleshwar, Gujarat, India</p>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-100">
+                <video
+                  ref={facilityVideoRef}
+                  className="h-full w-full object-cover"
+                  src="/videos/facility.mp4"
+                  poster="/images/facility-poster.jpg"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Aerial view of the Hema Pharmaceuticals manufacturing facility"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-16">
+                  <p className="text-lg font-semibold text-white">Manufacturing Facility</p>
+                  <p className="mt-1 text-sm text-white/80">Ankleshwar, Gujarat, India</p>
                 </div>
               </div>
               {/* Decorative accent */}
