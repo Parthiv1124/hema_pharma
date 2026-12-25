@@ -1,11 +1,18 @@
-// Cloudflare's static file hosting ignores Range requests and always sends the
-// whole file. Safari asks for video in ranges and may refuse to play without
-// them, so this Worker answers those requests for /videos/*. Everything else is
-// passed straight through to the static files in ./out.
+// Two jobs. Requests under /api/ are the CHA quote link (see cha-quote.js).
+//
+// Everything else is the static site: Cloudflare's static file hosting ignores
+// Range requests and always sends the whole file. Safari asks for video in
+// ranges and may refuse to play without them, so this Worker answers those
+// requests for /videos/*. Everything else is passed straight through to the
+// static files in ./out.
+import { handleApi } from './cha-quote.js'
+
 export default {
   async fetch(request, env) {
-    const response = await env.ASSETS.fetch(request)
     const { pathname } = new URL(request.url)
+    if (pathname === '/api' || pathname.startsWith('/api/')) return handleApi(request, env)
+
+    const response = await env.ASSETS.fetch(request)
     if (!pathname.startsWith('/videos/') || response.status !== 200) return response
 
     const headers = new Headers(response.headers)
