@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button'
 const categories = [
   {
     title: 'Active Pharmaceutical Ingredients',
-    count: '50+ Products',
+    count: 'Commercial APIs',
     icon: Pill,
     description: 'Wide range of APIs across therapeutic areas',
     href: '/products?category=api',
