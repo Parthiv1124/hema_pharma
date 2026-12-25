@@ -10,23 +10,31 @@ const certifications = [
     name: 'WHO-GMP Certification',
     status: '2020',
     icon: ShieldCheck,
-    description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards.',
+    description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards. Renewed in 2023.',
     isExpected: false,
     accent: 'brand',
   },
   {
     name: 'CDSCO Written Confirmation',
-    status: '2024',
+    status: '2026',
     icon: FileCheck,
-    description: 'Central Drugs Standard Control Organisation approval for API manufacturing and export compliance.',
+    description: 'Written Confirmation for 20 APIs from the Central Drugs Standard Control Organisation, supporting API manufacturing and export compliance.',
     isExpected: false,
     accent: 'emerald',
   },
   {
+    name: 'KDMF',
+    status: 'Korea MFDS',
+    icon: FileCheck,
+    description: 'Korean Drug Master File with the Ministry of Food and Drug Safety (MFDS), South Korea.',
+    isExpected: false,
+    accent: 'brand',
+  },
+  {
     name: 'CEP & EU-GMP',
-    status: 'Expected',
+    status: 'Under Process',
     icon: Award,
-    description: 'Certificate of Suitability to the European Pharmacopoeia and EU-GMP certification are expected and have not yet been granted.',
+    description: 'Certificate of Suitability to the European Pharmacopoeia and EU-GMP certification are under process and expected.',
     isExpected: true,
     accent: 'gold',
   },
@@ -199,7 +207,7 @@ export function CertificationGrid() {
         </motion.div>
 
         {/* Certification Cards */}
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, i) => {
             const Icon = cert.icon
             const acc = accentMap[cert.accent as keyof typeof accentMap]
@@ -315,7 +323,7 @@ export function CertificationGrid() {
         >
           <div className="h-px w-16 bg-gradient-to-r from-transparent to-brand-200" />
           <span className="text-xs tracking-[0.2em] uppercase text-gray-400">
-            CEP & EU-GMP expected · all other certifications current & verified
+            CEP & EU-GMP under process · all other certifications current & verified
           </span>
           <div className="h-px w-16 bg-gradient-to-l from-transparent to-brand-200" />
         </motion.div>

@@ -78,7 +78,9 @@ const regions = [
       { name: 'Vietnam', details: 'DAV-registered pharmaceutical APIs' },
       { name: 'Philippines', details: 'FDA Philippines-compliant exports' },
       { name: 'Thailand', details: 'Thai FDA-registered API supply' },
+      { name: 'Malaysia', details: 'API exports to Southeast Asia' },
       { name: 'Bangladesh', details: 'DGDA-registered API exports' },
+      { name: 'Pakistan', details: 'API exports to South Asia' },
       { name: 'Uzbekistan', details: 'Central Asian market access' },
     ],
   },
@@ -87,7 +89,7 @@ const regions = [
 const exportStats = [
   { icon: Globe, value: '40+', label: 'Countries Served' },
   { icon: Package, value: '257 MT', label: 'Annual API Production Capacity' },
-  { icon: Users, value: '100+', label: 'Global Partners' },
+  { icon: Users, value: '125+', label: 'Overseas Customers' },
   { icon: TrendingUp, value: '5', label: 'Continents Reached' },
 ]
 

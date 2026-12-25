@@ -22,33 +22,41 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
   )
 }
 
-const departments = [
+// Same departments and order as the back page of the company brochure
+const departments: {
+  icon: typeof Briefcase
+  title: string
+  contacts: { email: string; phone?: string }[]
+  color: string
+}[] = [
   {
     icon: Briefcase,
     title: 'Strategy & Business Development',
-    email: 'jignesh@hemapharma.com',
-    phone: '+91 95379 36912',
+    contacts: [
+      { email: 'jignesh@hemapharma.com', phone: '+91 95379 36912' },
+      { email: 'office@hemapharma.com', phone: '+91 93161 07473' },
+    ],
     color: 'bg-brand-50 text-brand-500',
-  },
-  {
-    icon: Building,
-    title: 'General Office',
-    email: 'office@hemapharma.com',
-    phone: '+91 93161 07473',
-    color: 'bg-navy-900/5 text-navy-900',
   },
   {
     icon: Globe,
     title: 'International Sales',
-    email: 'marketing@hemapharma.com',
-    phone: '+91 85911 98728',
+    contacts: [{ email: 'marketing@hemapharma.com', phone: '+91 85911 98728' }],
     color: 'bg-green-50 text-green-600',
   },
   {
+    icon: Building,
+    title: 'Domestic Sales',
+    contacts: [{ email: 'sales@hemapharma.com', phone: '+91 90546 03656' }],
+    color: 'bg-navy-900/5 text-navy-900',
+  },
+  {
     icon: ShoppingCart,
-    title: 'Procurement',
-    email: 'purchase@hemapharma.com',
-    secondaryEmail: 'office@hemapharma.com',
+    title: 'Procurement & Sourcing',
+    contacts: [
+      { email: 'office@hemapharma.com', phone: '+91 93161 07473' },
+      { email: 'purchase@hemapharma.com' },
+    ],
     color: 'bg-amber-50 text-amber-600',
   },
 ]
@@ -172,23 +180,21 @@ export default function ContactPage() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-3 text-sm font-semibold text-gray-900">{dept.title}</h3>
-                  <div className="mt-3 space-y-1.5">
-                    <a href={`mailto:${dept.email}`} className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-500 transition-colors">
-                      <Mail className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">{dept.email}</span>
-                    </a>
-                    {dept.secondaryEmail && (
-                      <a href={`mailto:${dept.secondaryEmail}`} className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-500 transition-colors">
-                        <Mail className="h-3.5 w-3.5 shrink-0" />
-                        <span className="truncate">{dept.secondaryEmail}</span>
-                      </a>
-                    )}
-                    {dept.phone && (
-                      <a href={`tel:${dept.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-500 transition-colors">
-                        <Phone className="h-3.5 w-3.5 shrink-0" />
-                        {dept.phone}
-                      </a>
-                    )}
+                  <div className="mt-3 space-y-3">
+                    {dept.contacts.map((contact) => (
+                      <div key={contact.email} className="space-y-1.5">
+                        <a href={`mailto:${contact.email}`} className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-500 transition-colors">
+                          <Mail className="h-3.5 w-3.5 shrink-0" />
+                          <span className="min-w-0 break-words">{contact.email.split('@')[0]}<wbr />@{contact.email.split('@')[1]}</span>
+                        </a>
+                        {contact.phone && (
+                          <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-500 transition-colors">
+                            <Phone className="h-3.5 w-3.5 shrink-0" />
+                            {contact.phone}
+                          </a>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 </motion.div>
               )
@@ -258,9 +264,10 @@ export default function ContactPage() {
                         <select id="department" {...register('department', { required: 'Please select a department' })} className={inputClass}>
                           <option value="">Select department</option>
                           <option value="sales">International Sales</option>
+                          <option value="domestic-sales">Domestic Sales</option>
                           <option value="business">Strategy & Business Dev</option>
                           <option value="quality">Quality Assurance</option>
-                          <option value="procurement">Procurement</option>
+                          <option value="procurement">Procurement &amp; Sourcing</option>
                           <option value="general">General Inquiry</option>
                         </select>
                         {errors.department && <p className={errorClass}>{errors.department.message}</p>}
@@ -320,8 +327,8 @@ export default function ContactPage() {
                       <div>
                         <p className="font-medium text-gray-900">Hema Pharmaceuticals Pvt. Ltd.</p>
                         <p className="text-sm text-gray-600 mt-0.5">
-                          Plot No. 4603/B, Phase IV, GIDC Industrial Estate,<br />
-                          Ankleshwar — 393 002, District Bharuch,<br />
+                          Plot No. 6201/A&amp;B, Opp. Ewac Alloys Ltd.,<br />
+                          GIDC Estate, Ankleshwar - 393002,<br />
                           Gujarat, India
                         </p>
                       </div>

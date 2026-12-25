@@ -31,7 +31,7 @@ const leaders = [
   {
     name: 'Head – Quality Assurance',
     title: 'VP Quality & Regulatory',
-    bio: 'Leads the quality management system and regulatory compliance initiatives. Responsible for WHO-GMP and CDSCO certifications and for the CEP and EU-GMP certifications now expected.',
+    bio: 'Leads the quality management system and regulatory compliance initiatives. Responsible for WHO-GMP and CDSCO certifications, and for the CEP and EU-GMP certifications under process.',
   },
   {
     name: 'Head – Research & Development',

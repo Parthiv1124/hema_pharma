@@ -22,15 +22,15 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
 const capabilities = [
     {
         icon: Syringe,
-        title: 'Sterile Injectable API Manufacturing',
-        description: 'WHO-GMP certified facility for manufacturing sterile injectable grade APIs under aseptic conditions. Our clean room infrastructure supports products requiring the highest purity standards for parenteral formulations.',
+        title: 'Specialists in Sterile Injectable Grade APIs',
+        description: 'We specialize in the manufacturing of Sterile Injectable grade APIs, meeting stringent regulatory requirements and exceeding client expectations. Our state-of-the-art facilities and rigorous quality assurance processes guarantee products of the highest purity, safety, and efficacy. With a focus on innovation and continuous improvement, we ensure that every API batch meets global standards of excellence.',
         features: ['ISO-classified clean rooms', 'Aseptic processing', 'Endotoxin-controlled manufacturing', 'Lyophilization capability'],
         highlight: true,
     },
     {
         icon: Atom,
-        title: 'Chiral Chemistry Expertise',
-        description: 'Specialized capabilities in chiral separation and asymmetric synthesis to produce enantiopure APIs. Our expertise in chiral technologies enables cost-effective manufacturing of single-enantiomer drugs.',
+        title: 'Leaders in Chiral Chemistry Expertise',
+        description: 'At Hema Pharmaceuticals Pvt. Ltd., we pride ourselves on our profound expertise in chiral reaction chemistry through chemical and enzymatic separation. Our dedicated team excels in crafting complex molecules with precision, delivering solutions that surpass industry standards. Whether you require enantiomerically pure compounds or intricate asymmetric synthesis, our commitment to excellence ensures unparalleled quality and reliability.',
         features: ['Asymmetric synthesis', 'Chiral resolution', 'Enantioselective catalysis', 'Chiral HPLC analytics'],
         highlight: false,
     },

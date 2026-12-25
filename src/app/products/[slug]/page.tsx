@@ -170,18 +170,19 @@ export default async function ProductDetailPage({
                       <SpecRow label="Used In Synthesis Of" value={product.parentApi} />
                       <SpecRow label="Grade" value={gradeDisplay} alt />
                       <SpecRow
-                        label="Pharmacopeia Compliance"
-                        value={product.pharmacopeia?.join(', ')}
+                        label="Specifications"
+                        value={product.pharmacopeia?.map((p) => (p === 'IH' ? 'In-House (IH)' : p)).join(', ')}
                       />
-                      <SpecRow label="DMF Status" value={product.dmfStatus} alt />
+                      <SpecRow label="Documentation" value={product.documentation?.join(', ')} alt />
+                      <SpecRow label="End Application" value={product.endApplication} />
                       <SpecRow
                         label="Therapeutic Area"
                         value={therapeuticAreaLabels[product.therapeuticArea]}
+                        alt
                       />
                       <SpecRow
                         label="Availability"
                         value={product.available ? 'Available' : 'On Request'}
-                        alt
                       />
                     </tbody>
                   </table>

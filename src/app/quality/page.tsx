@@ -30,9 +30,10 @@ const processSteps = [
 ]
 
 const certifications = [
-  { name: 'WHO-GMP Certification', year: '2020', icon: ShieldCheck, description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards.', isExpected: false },
-  { name: 'CDSCO Written Confirmation', year: '2024', icon: FileCheck2, description: 'Central Drugs Standard Control Organisation approval for API manufacturing and export compliance.', isExpected: false },
-  { name: 'CEP & EU-GMP', year: 'Expected', icon: Award, description: 'Certificate of Suitability to the European Pharmacopoeia and EU-GMP certification are expected and have not yet been granted.', isExpected: true },
+  { name: 'WHO-GMP Certification', year: '2020', icon: ShieldCheck, description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards. Renewed in 2023.', isExpected: false },
+  { name: 'CDSCO Written Confirmation', year: '2026', icon: FileCheck2, description: 'Written Confirmation for 20 APIs from the Central Drugs Standard Control Organisation, supporting API manufacturing and export compliance.', isExpected: false },
+  { name: 'KDMF', year: 'Korea MFDS', icon: FileCheck2, description: 'Korean Drug Master File with the Ministry of Food and Drug Safety (MFDS), South Korea.', isExpected: false },
+  { name: 'CEP & EU-GMP', year: 'Under Process', icon: Award, description: 'Certificate of Suitability to the European Pharmacopoeia and EU-GMP certification are under process and expected.', isExpected: true },
   { name: 'ISO 9001:2015', year: 'Active', icon: ShieldCheck, description: 'Quality Management System certification ensuring consistent quality processes across all operations.', isExpected: false },
   { name: 'ISO 14001:2015', year: 'Active', icon: ShieldCheck, description: 'Environmental Management System certification demonstrating commitment to sustainable operations.', isExpected: false },
   { name: 'HALAL Certified', year: 'Active', icon: Award, description: 'Products manufactured in compliance with Halal standards for markets requiring religious certification.', isExpected: false },
@@ -141,7 +142,7 @@ export default function QualityPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {certifications.map((cert, i) => {
               const Icon = cert.icon
               return (
