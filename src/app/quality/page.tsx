@@ -30,14 +30,14 @@ const processSteps = [
 ]
 
 const certifications = [
-  { name: 'WHO-GMP Certification', year: '2020', icon: ShieldCheck, description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards.', isNew: false },
-  { name: 'CDSCO Written Confirmation', year: '2024', icon: FileCheck2, description: 'Central Drugs Standard Control Organisation approval for API manufacturing and export compliance.', isNew: false },
-  { name: 'CEP & EU-GMP', year: '2025', icon: Award, description: 'Certificate of Suitability to European Pharmacopoeia and EU-GMP compliance for European market access.', isNew: true },
-  { name: 'ISO 9001:2015', year: 'Active', icon: ShieldCheck, description: 'Quality Management System certification ensuring consistent quality processes across all operations.', isNew: false },
-  { name: 'ISO 14001:2015', year: 'Active', icon: ShieldCheck, description: 'Environmental Management System certification demonstrating commitment to sustainable operations.', isNew: false },
-  { name: 'HALAL Certified', year: 'Active', icon: Award, description: 'Products manufactured in compliance with Halal standards for markets requiring religious certification.', isNew: false },
-  { name: 'KOSHER Certified', year: 'Active', icon: Award, description: 'Products manufactured under Kosher supervision meeting the requirements of Kosher dietary laws.', isNew: false },
-  { name: 'FSSAI Certified', year: 'Active', icon: FileCheck2, description: 'Food Safety and Standards Authority of India certification for pharmaceutical excipient production.', isNew: false },
+  { name: 'WHO-GMP Certification', year: '2020', icon: ShieldCheck, description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards.', isExpected: false },
+  { name: 'CDSCO Written Confirmation', year: '2024', icon: FileCheck2, description: 'Central Drugs Standard Control Organisation approval for API manufacturing and export compliance.', isExpected: false },
+  { name: 'CEP & EU-GMP', year: 'Expected', icon: Award, description: 'Certificate of Suitability to the European Pharmacopoeia and EU-GMP certification are expected and have not yet been granted.', isExpected: true },
+  { name: 'ISO 9001:2015', year: 'Active', icon: ShieldCheck, description: 'Quality Management System certification ensuring consistent quality processes across all operations.', isExpected: false },
+  { name: 'ISO 14001:2015', year: 'Active', icon: ShieldCheck, description: 'Environmental Management System certification demonstrating commitment to sustainable operations.', isExpected: false },
+  { name: 'HALAL Certified', year: 'Active', icon: Award, description: 'Products manufactured in compliance with Halal standards for markets requiring religious certification.', isExpected: false },
+  { name: 'KOSHER Certified', year: 'Active', icon: Award, description: 'Products manufactured under Kosher supervision meeting the requirements of Kosher dietary laws.', isExpected: false },
+  { name: 'FSSAI Certified', year: 'Active', icon: FileCheck2, description: 'Food Safety and Standards Authority of India certification for pharmaceutical excipient production.', isExpected: false },
 ]
 
 export default function QualityPage() {
@@ -147,13 +147,13 @@ export default function QualityPage() {
               return (
                 <motion.div
                   key={cert.name}
-                  className={`relative rounded-2xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${cert.isNew ? 'border-t-4 border-t-gold-500 border-gray-200' : 'border-gray-200 hover:border-brand-200'}`}
+                  className={`relative rounded-2xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${cert.isExpected ? 'border-t-4 border-t-gold-500 border-gray-200' : 'border-gray-200 hover:border-brand-200'}`}
                   initial={{ opacity: 0, y: 20 }}
                   animate={certInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.4, delay: 0.06 * i }}
                 >
-                  {cert.isNew && (
-                    <Badge variant="gold" size="sm" className="absolute top-4 right-4">NEW 2025</Badge>
+                  {cert.isExpected && (
+                    <Badge variant="gold" size="sm" className="absolute top-4 right-4">Expected</Badge>
                   )}
                   <Icon className="h-8 w-8 text-brand-500" strokeWidth={1.5} />
                   <h3 className="mt-3 text-base font-semibold text-gray-900">{cert.name}</h3>

@@ -62,9 +62,9 @@ const regions = [
     name: 'Europe',
     icon: '🇪🇺',
     countries: [
-      { name: 'Germany', details: 'EU-GMP certified supply for European market' },
+      { name: 'Germany', details: 'API supply for the European market' },
       { name: 'Switzerland', details: 'Specialty API and intermediate supply' },
-      { name: 'Spain', details: 'CEP-registered API exports' },
+      { name: 'Spain', details: 'API exports for the European market' },
       { name: 'Russia', details: 'GMP-certified pharmaceutical exports' },
     ],
   },
@@ -86,7 +86,7 @@ const regions = [
 
 const exportStats = [
   { icon: Globe, value: '40+', label: 'Countries Served' },
-  { icon: Package, value: '257 MT', label: 'Annual Export Capacity' },
+  { icon: Package, value: '257 MT', label: 'Annual API Production Capacity' },
   { icon: Users, value: '100+', label: 'Global Partners' },
   { icon: TrendingUp, value: '5', label: 'Continents Reached' },
 ]
