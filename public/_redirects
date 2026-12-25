@@ -1,0 +1,107 @@
+# Old hemapharma.com page addresses -> matching pages on this site
+
+# Main pages
+/about-us.html /about/ 301
+/capabilities.html /capabilities/ 301
+/certificate.html /quality/ 301
+/contact-us.html /contact/ 301
+/enquiry.html /contact/ 301
+/infrastructure.html /infrastructure/ 301
+/leadership.html /leadership/ 301
+/quality-assurance.html /quality/ 301
+/research.html /research/ 301
+
+# Product lists
+/product.html /products/ 301
+/hema-product.html /products/ 301
+/speciality-chemicals.html /products/ 301
+/active-pharmaceutical-ingredients.html /products/?category=api 301
+/api-intermediates.html /products/?category=intermediate 301
+/api-under-development.html /products/?category=development 301
+/sterile-api.html /products/?category=sterile 301
+
+# Products whose name changed, or that had several pages
+/5-bromo-2-chloro-benzoic-acid.html /products/5-bromo-2-chlorobenzoic-acid/ 301
+/ambroxol-hcl.html /products/ambroxol-hydrochloride/ 301
+/cetirizine-dihydrochloride.html /products/cetirizine-hydrochloride/ 301
+/cetirizine-dihyrochloride-ip-ep-usp.html /products/cetirizine-hydrochloride/ 301
+/chloro-iodo-methane.html /products/chloroiodomethane/ 301
+/dapagliflozin-empagliflozin-canagliflozin-9951796.html /products/dapagliflozin/ 301
+/di-iodo-methane.html /products/diiodomethane/ 301
+/edc-hcl-intermediate-of-gliptin-series-api-.html /products/edc-hydrochloride/ 301
+/fexofenadine.html /products/fexofenadine-hydrochloride/ 301
+/hydroxyzine-hcl.html /products/hydroxyzine-hydrochloride/ 301
+/imeglimin-ip-bp-usp.html /products/imeglimin/ 301
+/itraconazole-powder.html /products/itraconazole/ 301
+/levocetirizine-di-hcl.html /products/levocetirizine-dihydrochloride/ 301
+/levocetirizine-hcl.html /products/levocetirizine-dihydrochloride/ 301
+/levocetirizine-hydrochloride.html /products/levocetirizine-dihydrochloride/ 301
+/levocetrizine-hydrochloride.html /products/levocetirizine-dihydrochloride/ 301
+/minoxidil-9850192.html /products/minoxidil/ 301
+/minoxidil-for-the-treatment-of-high-blood-pressure-pattern-hair-loss.html /products/minoxidil/ 301
+/minoxidil-to-treat-hair-loss.html /products/minoxidil/ 301
+/mirabegron-8704619.html /products/mirabegron/ 301
+/montelukast-ip-bp-usp.html /products/montelukast-sodium/ 301
+/nebivolol-hcl.html /products/nebivolol-hydrochloride/ 301
+/nintedanib-9951806.html /products/nintedanib/ 301
+/secubitril-ip-bp-usp.html /products/sacubitril-calcium/ 301
+/sitagliptin-api.html /products/sitagliptin/ 301
+/tamsulosin-hcl.html /products/tamsulosin-hydrochloride/ 301
+/tamsulosin-hcl-c20h29cln2o5s.html /products/tamsulosin-hydrochloride/ 301
+/tamsulosin-hcl-ip-bp-usp-8704610.html /products/tamsulosin-hydrochloride/ 301
+/tamsulosin-hcl-ip-bp-usp-8704662.html /products/tamsulosin-hydrochloride/ 301
+/teneligliptin-9951804.html /products/teneligliptin/ 301
+/teneligliptin-for-treatment-of-type-2-diabetes.html /products/teneligliptin/ 301
+/teneligliptin-for-treatment-of-type-2-diabetes-mellitus.html /products/teneligliptin/ 301
+/vildagliptin-laf237-.html /products/vildagliptin/ 301
+/vildagliptin-oral-dipeptidyl-peptidase-4-dpp-4-inhibitor.html /products/vildagliptin/ 301
+
+# Products no longer listed
+/buclizine-hydrochloride.html /products/ 301
+/folic-acid.html /products/ 301
+/dabigatran-etexilate.html /products/ 301
+
+# Products with the same name
+/abiraterone-acetate.html /products/abiraterone-acetate/ 301
+/ambroxol-hydrochloride.html /products/ambroxol-hydrochloride/ 301
+/atorvastatin-calcium.html /products/atorvastatin-calcium/ 301
+/bedaquiline.html /products/bedaquiline/ 301
+/brivaracetam.html /products/brivaracetam/ 301
+/carbamizole.html /products/carbamizole/ 301
+/cetirizine-hydrochloride.html /products/cetirizine-hydrochloride/ 301
+/clotrimazole.html /products/clotrimazole/ 301
+/dapagliflozin.html /products/dapagliflozin/ 301
+/dextromethorphan-hydrobromide.html /products/dextromethorphan-hydrobromide/ 301
+/doxofylline.html /products/doxofylline/ 301
+/doxycycline-hyclate.html /products/doxycycline-hyclate/ 301
+/empagliflozin.html /products/empagliflozin/ 301
+/enzalutamide.html /products/enzalutamide/ 301
+/esomeprazole-magnesium.html /products/esomeprazole-magnesium/ 301
+/esomeprazole-sodium.html /products/esomeprazole-sodium/ 301
+/ezetimibe.html /products/ezetimibe/ 301
+/febuxostat.html /products/febuxostat/ 301
+/fluconazole.html /products/fluconazole/ 301
+/furosemide.html /products/furosemide/ 301
+/hydrochlorothiazide.html /products/hydrochlorothiazide/ 301
+/hydroxyzine-hydrochloride.html /products/hydroxyzine-hydrochloride/ 301
+/levocetirizine-dihydrochloride.html /products/levocetirizine-dihydrochloride/ 301
+/linezolid.html /products/linezolid/ 301
+/luliconazole.html /products/luliconazole/ 301
+/methimazole.html /products/methimazole/ 301
+/nebivolol-hydrochloride.html /products/nebivolol-hydrochloride/ 301
+/nintedanib-esylate.html /products/nintedanib-esylate/ 301
+/pantoprazole-sodium.html /products/pantoprazole-sodium/ 301
+/perindopril.html /products/perindopril/ 301
+/pregabalin.html /products/pregabalin/ 301
+/quetiapine-fumarate.html /products/quetiapine-fumarate/ 301
+/rifaximin.html /products/rifaximin/ 301
+/roxadustat.html /products/roxadustat/ 301
+/sacubitril-calcium.html /products/sacubitril-calcium/ 301
+/silodosin.html /products/silodosin/ 301
+/solifenacin-succinate.html /products/solifenacin-succinate/ 301
+/tamsulosin-hydrochloride.html /products/tamsulosin-hydrochloride/ 301
+/telmisartan.html /products/telmisartan/ 301
+/ticagrelor.html /products/ticagrelor/ 301
+/vonoprazan.html /products/vonoprazan/ 301
+/voriconazole-sterile.html /products/voriconazole-sterile/ 301
+/voriconazole.html /products/voriconazole/ 301
