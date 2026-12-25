@@ -71,7 +71,7 @@ export function GlobalReachPreview() {
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-lg text-white/80">
             From our manufacturing facility in Ankleshwar, Gujarat, we export APIs
-            to markets across 6 continents
+            to markets across 5 continents
           </p>
         </motion.div>
 

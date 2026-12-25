@@ -10,24 +10,32 @@ const certifications = [
     name: 'WHO-GMP Certification',
     status: '2020',
     icon: ShieldCheck,
-    description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards.',
-    isNew: false,
+    description: 'World Health Organization Good Manufacturing Practice certified facility, ensuring international manufacturing standards. Renewed in 2023.',
+    isExpected: false,
     accent: 'brand',
   },
   {
     name: 'CDSCO Written Confirmation',
-    status: '2024',
+    status: '2026',
     icon: FileCheck,
-    description: 'Central Drugs Standard Control Organisation approval for API manufacturing and export compliance.',
-    isNew: false,
+    description: 'Written Confirmation for 20 APIs from the Central Drugs Standard Control Organisation, supporting API manufacturing and export compliance.',
+    isExpected: false,
     accent: 'emerald',
   },
   {
+    name: 'KDMF',
+    status: 'Korea MFDS',
+    icon: FileCheck,
+    description: 'Korean Drug Master File with the Ministry of Food and Drug Safety (MFDS), South Korea.',
+    isExpected: false,
+    accent: 'brand',
+  },
+  {
     name: 'CEP & EU-GMP',
-    status: '2025',
+    status: 'Under Process',
     icon: Award,
-    description: 'Certificate of Suitability to European Pharmacopoeia and EU-GMP compliance for European market access.',
-    isNew: true,
+    description: 'Certificate of Suitability to the European Pharmacopoeia and EU-GMP certification are under process and expected.',
+    isExpected: true,
     accent: 'gold',
   },
   {
@@ -35,7 +43,7 @@ const certifications = [
     status: 'Active',
     icon: ShieldCheck,
     description: 'Quality Management System certification ensuring consistent quality processes across all operations.',
-    isNew: false,
+    isExpected: false,
     accent: 'brand',
   },
   {
@@ -43,7 +51,7 @@ const certifications = [
     status: 'Active',
     icon: ShieldCheck,
     description: 'Environmental Management System certification demonstrating commitment to sustainable operations.',
-    isNew: false,
+    isExpected: false,
     accent: 'emerald',
   },
   {
@@ -51,7 +59,7 @@ const certifications = [
     status: 'Active',
     icon: Award,
     description: 'Products manufactured in compliance with Halal standards for markets requiring religious certification.',
-    isNew: false,
+    isExpected: false,
     accent: 'purple',
   },
   {
@@ -59,7 +67,7 @@ const certifications = [
     status: 'Active',
     icon: Award,
     description: 'Products manufactured under Kosher supervision meeting the requirements of Kosher dietary laws.',
-    isNew: false,
+    isExpected: false,
     accent: 'brand',
   },
   {
@@ -67,7 +75,7 @@ const certifications = [
     status: 'Active',
     icon: FileCheck,
     description: 'Food Safety and Standards Authority of India certification for pharmaceutical excipient production.',
-    isNew: false,
+    isExpected: false,
     accent: 'emerald',
   },
 ]
@@ -91,8 +99,8 @@ const accentMap = {
     glow: 'rgba(251,191,36,0.35)',
     ring: 'rgba(251,191,36,0.55)',
     iconBg: 'rgba(251,191,36,0.12)',
-    iconColor: '#fcd34d',
-    statusColor: '#fde68a',
+    iconColor: '#d97706',
+    statusColor: '#b45309',
   },
   purple: {
     glow: 'rgba(139,92,246,0.3)',
@@ -199,7 +207,7 @@ export function CertificationGrid() {
         </motion.div>
 
         {/* Certification Cards */}
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, i) => {
             const Icon = cert.icon
             const acc = accentMap[cert.accent as keyof typeof accentMap]
@@ -222,15 +230,15 @@ export function CertificationGrid() {
                 <div
                   className="relative h-full rounded-2xl p-6 transition-all duration-500 group-hover:-translate-y-1.5"
                   style={{
-                    background: cert.isNew
+                    background: cert.isExpected
                       ? 'rgba(255,255,255,0.75)'
                       : 'rgba(255,255,255,0.60)',
                     backdropFilter: 'blur(16px) saturate(160%)',
                     WebkitBackdropFilter: 'blur(16px) saturate(160%)',
-                    border: cert.isNew
+                    border: cert.isExpected
                       ? '1px solid rgba(251,191,36,0.5)'
                       : '1px solid rgba(255,255,255,0.85)',
-                    boxShadow: cert.isNew
+                    boxShadow: cert.isExpected
                       ? '0 4px 24px rgba(251,191,36,0.12), 0 1px 0 rgba(255,255,255,0.9) inset'
                       : '0 4px 24px rgba(14,64,143,0.08), 0 1px 0 rgba(255,255,255,0.9) inset',
                   }}
@@ -239,29 +247,29 @@ export function CertificationGrid() {
                   <div
                     className="pointer-events-none absolute top-0 left-6 right-6 h-px"
                     style={{
-                      background: cert.isNew
+                      background: cert.isExpected
                         ? 'linear-gradient(90deg, transparent, rgba(251,191,36,0.6), transparent)'
                         : 'linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent)',
                     }}
                   />
 
-                  {/* NEW badge */}
-                  {cert.isNew && (
+                  {/* Expected badge */}
+                  {cert.isExpected && (
                     <div
                       className="absolute top-4 right-4 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase"
                       style={{
                         background: 'linear-gradient(135deg, rgba(251,191,36,0.25), rgba(251,191,36,0.1))',
                         border: '1px solid rgba(251,191,36,0.5)',
-                        color: '#fcd34d',
+                        color: '#b45309',
                         backdropFilter: 'blur(8px)',
                       }}
                     >
-                      NEW 2025
+                      Expected
                     </div>
                   )}
 
                   {/* Hexagonal Icon */}
-                  <div className="relative">
+                  <div className="relative h-12 w-12">
                     <div
                       className="flex h-12 w-12 items-center justify-center clip-hexagon transition-transform duration-300 group-hover:scale-110"
                       style={{
@@ -315,7 +323,7 @@ export function CertificationGrid() {
         >
           <div className="h-px w-16 bg-gradient-to-r from-transparent to-brand-200" />
           <span className="text-xs tracking-[0.2em] uppercase text-gray-400">
-            All certifications current & verified
+            CEP & EU-GMP under process · all other certifications current & verified
           </span>
           <div className="h-px w-16 bg-gradient-to-l from-transparent to-brand-200" />
         </motion.div>

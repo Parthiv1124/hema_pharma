@@ -5,12 +5,13 @@ import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import {
   ChevronRight, FlaskConical, Microscope, FileText, Timer, TrendingUp,
-  ChevronDown, ChevronUp
+  ChevronDown, ChevronUp, Check
 } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { CTABanner } from '@/components/sections/CTABanner'
 import { getAllProducts } from '@/lib/products'
+import type { ProductDocument } from '@/types/product'
 
 function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -30,21 +31,30 @@ const rdAreas = [
   { icon: TrendingUp, title: 'Scale-Up Optimization', description: 'Systematic transfer of lab-scale processes to pilot and production scale with process analytical technology.' },
 ]
 
+const documentColumns: ProductDocument[] = ['WHO-GMP', 'Written Confirmation', 'DMF']
+
+const regulatorySupport = [
+  'Close Part of DMF',
+  'MOH Submission of DMF to MENA, LATAM, Asian Countries',
+  'Dossier Support for 250+ Domestic Customers',
+  'Dossier Support for 125+ Overseas Customers',
+]
+
 export default function ResearchPage() {
   const products = getAllProducts()
-  const dmfProducts = products.filter((p) => p.dmfStatus)
+  const documentedProducts = products.filter((p) => p.documentation?.length)
   const pipelineProducts = products.filter((p) => p.category === 'development')
 
-  const [sortField, setSortField] = useState<'name' | 'casNumber' | 'dmfStatus'>('name')
+  const [sortField, setSortField] = useState<'name' | 'casNumber'>('name')
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
 
-  const sortedDmf = useMemo(() => {
-    return [...dmfProducts].sort((a, b) => {
+  const sortedDocumented = useMemo(() => {
+    return [...documentedProducts].sort((a, b) => {
       const aVal = a[sortField] ?? ''
       const bVal = b[sortField] ?? ''
       return sortDir === 'asc' ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal)
     })
-  }, [dmfProducts, sortField, sortDir])
+  }, [documentedProducts, sortField, sortDir])
 
   const toggleSort = (field: typeof sortField) => {
     if (sortField === field) setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
@@ -127,17 +137,27 @@ export default function ResearchPage() {
         </Container>
       </section>
 
-      {/* ─── DMF Filing Status ─── */}
+      {/* ─── Regulatory Support ─── */}
       <section ref={dmfRef} className="bg-white py-16 md:py-24">
         <Container>
           <motion.div className="text-center mb-10" initial={{ opacity: 0, y: 20 }} animate={dmfInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
             <span className="text-sm font-semibold tracking-widest text-brand-500 uppercase">Regulatory</span>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">DMF Filing Status</h2>
-            <p className="mt-2 text-gray-500">Products with active Drug Master File submissions</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">Regulatory Support</h2>
           </motion.div>
 
+          <ul className="mb-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {regulatorySupport.map((item) => (
+              <li key={item} className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-gray-50 p-5 text-sm font-semibold text-gray-900">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mb-4 text-center text-gray-500">Regulatory documentation available by product</p>
+
           <motion.div
-            className="overflow-hidden rounded-xl border border-gray-200"
+            className="overflow-x-auto rounded-xl border border-gray-200"
             initial={{ opacity: 0, y: 20 }}
             animate={dmfInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -151,23 +171,27 @@ export default function ResearchPage() {
                   <th className="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500 cursor-pointer select-none" onClick={() => toggleSort('casNumber')}>
                     <span className="flex items-center gap-1">CAS Number <SortIcon field="casNumber" /></span>
                   </th>
-                  <th className="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500 cursor-pointer select-none" onClick={() => toggleSort('dmfStatus')}>
-                    <span className="flex items-center gap-1">DMF Status <SortIcon field="dmfStatus" /></span>
-                  </th>
-                  <th className="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500">Category</th>
+                  {documentColumns.map((doc) => (
+                    <th key={doc} className="py-3 px-4 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">{doc}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {sortedDmf.map((p, i) => (
+                {sortedDocumented.map((p, i) => (
                   <tr key={p.slug} className={`border-b border-gray-100 last:border-0 ${i % 2 ? 'bg-gray-50/50' : 'bg-white'} hover:bg-brand-50/30 transition-colors`}>
                     <td className="py-3 px-4">
                       <Link href={`/products/${p.slug}`} className="font-medium text-gray-900 hover:text-brand-500 transition-colors">{p.name}</Link>
                     </td>
-                    <td className="py-3 px-4 font-mono text-sm text-gray-500">{p.casNumber}</td>
-                    <td className="py-3 px-4">
-                      <Badge variant="success" size="sm">{p.dmfStatus}</Badge>
-                    </td>
-                    <td className="py-3 px-4 text-sm text-gray-500 capitalize">{p.category}</td>
+                    <td className="whitespace-nowrap py-3 px-4 font-mono text-sm text-gray-500">{p.casNumber}</td>
+                    {documentColumns.map((doc) => (
+                      <td key={doc} className="py-3 px-4 text-center text-gray-400">
+                        {p.documentation?.includes(doc) ? (
+                          <Check className="mx-auto h-4 w-4 text-brand-500" aria-label="Available" />
+                        ) : (
+                          <span aria-label="Not listed">–</span>
+                        )}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>

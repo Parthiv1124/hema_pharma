@@ -13,8 +13,10 @@ export const CONTACT = {
 
 export const CERTIFICATIONS = [
   'WHO-GMP',
-  'ISO 9001',
-  'ISO 14001',
+  'KDMF',
+  'CDSCO Written Confirmation',
+  'ISO 9001:2015',
+  'ISO 14001:2015',
   'FSSAI',
   'HALAL',
   'KOSHER',

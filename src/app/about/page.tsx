@@ -88,10 +88,13 @@ export default function AboutPage() {
                   Hema Pharmaceuticals Pvt. Ltd. is a leading manufacturer of active pharmaceutical ingredients (APIs) established in 2012. With over a decade of expertise in the pharmaceutical industry, we are dedicated to delivering high-quality API bulk drugs that meet the stringent standards of the global healthcare market.
                 </p>
                 <p>
-                  Our commitment to excellence and innovation drives us to continuously improve our processes and products, ensuring that we remain at the forefront of the industry. We specialize in producing a wide range of APIs that cater to diverse therapeutic areas.
+                  Our commitment to excellence and innovation drives us to continuously improve our processes and products, ensuring that we remain at the forefront of the industry. We specialize in producing a wide range of APIs that cater to diverse therapeutic areas, providing essential components for the development of safe and effective medications.
                 </p>
                 <p>
-                  At Hema Pharmaceuticals, quality is our top priority. We adhere to rigorous quality control measures and employ state-of-the-art technology to ensure the purity, potency, and consistency of our products. Our manufacturing facilities are compliant with cGMP.
+                  At Hema Pharmaceuticals, quality is our top priority. We adhere to rigorous quality control measures and employ state-of-the-art technology to ensure the purity, potency, and consistency of our products. Our manufacturing facilities are compliant with international regulatory standards, including cGMP (current Good Manufacturing Practice), ensuring that every batch of API we produce is of the highest quality.
+                </p>
+                <p>
+                  Join us on our journey to enhance global health and create a brighter, healthier future.
                 </p>
               </div>
             </motion.div>

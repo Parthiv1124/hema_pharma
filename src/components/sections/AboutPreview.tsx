@@ -129,7 +129,7 @@ export function AboutPreview() {
               style={glassStyle}
             >
               <p className="text-xs font-bold text-[#0c2d6b]">257 MT</p>
-              <p className="text-[10px] font-medium text-gray-500">Annual Capacity</p>
+              <p className="text-[10px] font-medium text-gray-500">Annual API Production Capacity</p>
             </div>
 
             {/* Left badge */}

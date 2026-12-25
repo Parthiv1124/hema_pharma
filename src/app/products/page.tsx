@@ -58,7 +58,7 @@ function PageHead() {
     if (meta) {
       meta.setAttribute(
         'content',
-        'Explore our portfolio of 100+ Active Pharmaceutical Ingredients including sterile injectable APIs, intermediates, and molecules under development.'
+        'Explore our portfolio of 50+ API & Intermediate Products, including sterile injectable APIs and molecules under development.'
       )
     }
   }, [])

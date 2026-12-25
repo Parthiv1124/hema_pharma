@@ -11,8 +11,8 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { value: 257, suffix: ' MT', label: 'Annual Production Capacity' },
-  { value: 100, suffix: '+', label: 'API Products' },
+  { value: 257, suffix: ' MT', label: 'Annual API Production Capacity' },
+  { value: 50, suffix: '+', label: 'API & Intermediate Products' },
   { value: 40, suffix: '+', label: 'International Markets' },
   { value: 24, suffix: '/7', label: 'Manufacturing Operations' },
 ]

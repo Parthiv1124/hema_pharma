@@ -47,17 +47,28 @@ function HexNode({ small = false }: { small?: boolean }) {
   )
 }
 
-const milestones = [
-  { year: 2012, description: 'Embarked on the production of API intermediates' },
-  { year: 2015, description: 'Proudly began production of Active Pharmaceutical Ingredients' },
-  { year: 2017, description: 'Received GMP certification for quality and compliance' },
-  { year: 2020, description: 'Manufacturing standards recognized with WHO-GMP Standard' },
-  { year: 2021, description: 'Constructed a new GMP Manufacturing block' },
-  { year: 2022, description: 'Production capacity increased to 257 Metric Tonnes' },
-  { year: 2023, description: 'Strengthened R&D and QA capacities for developing and filing DMFs' },
-  { year: 2024, description: 'Written Confirmation received from The Central Drugs Standard Control Organisation' },
-  { year: 2025, description: 'CEP and EU-GMP certification achieved' },
+// Wording follows the "Our Journey" page of the company brochure
+const milestones: { year: number; lines: string[] }[] = [
+  { year: 2012, lines: ['We embark on the production of API intermediates.'] },
+  { year: 2015, lines: ['With unwavering commitment and expertise, we proudly embark on the production of APIs'] },
+  { year: 2017, lines: ['Our relentless pursuit of quality and compliance has been rewarded as we proudly receive GMP Certification'] },
+  { year: 2020, lines: ["We're thrilled to announce that our manufacturing standards have been recognized with the WHO-GMP Standard."] },
+  { year: 2021, lines: ['Constructed a new GMP Manufacturing block'] },
+  { year: 2022, lines: ['Production capacity increased to 257 Metric Tonnes'] },
+  { year: 2023, lines: ['Strengthened R&D and QA capacities for developing and filing DMF (WHO-GMP Renewal)'] },
+  { year: 2024, lines: ['Close Part of DMF (20 APIs)', 'Regulatory Support'] },
+  { year: 2026, lines: ['Written Confirmation (20 APIs)', 'Expansion of Facility (New GMP Area)', 'CEP & EU-GMP (Under Process)'] },
 ]
+
+function MilestoneText({ lines, className }: { lines: string[]; className: string }) {
+  return (
+    <div className={`${className} space-y-1 text-sm leading-relaxed text-gray-600`}>
+      {lines.map((line) => (
+        <p key={line}>{line}</p>
+      ))}
+    </div>
+  )
+}
 
 /* --- Desktop: Horizontal scroll timeline (receives scrollYProgress from parent) --- */
 function DesktopTimeline({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
@@ -116,7 +127,7 @@ function DesktopTimeline({ scrollYProgress }: { scrollYProgress: MotionValue<num
                 style={{ boxShadow: '0 2px 12px rgba(14,64,143,0.06)' }}
               >
                 <span className="text-2xl font-bold text-[#0c2d6b]">{m.year}</span>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">{m.description}</p>
+                <MilestoneText lines={m.lines} className="mt-2" />
               </div>
             </div>
           ))}
@@ -161,7 +172,7 @@ function MobileNode({ milestone, index }: { milestone: typeof milestones[0]; ind
         style={{ boxShadow: '0 2px 12px rgba(14,64,143,0.06)' }}
       >
         <span className="text-xl font-bold text-[#0c2d6b]">{milestone.year}</span>
-        <p className="mt-1 text-sm leading-relaxed text-gray-600">{milestone.description}</p>
+        <MilestoneText lines={milestone.lines} className="mt-1" />
       </div>
     </motion.div>
   )

@@ -148,6 +148,18 @@ export const markets: Market[] = [
     description: 'Regional pharmaceutical manufacturing leader with growing API sourcing needs.',
   },
   {
+    country: 'Malaysia',
+    region: 'Asia',
+    coordinates: [101.9758, 4.2105],
+    description: 'Southeast Asian market for quality API supply.',
+  },
+  {
+    country: 'Pakistan',
+    region: 'Asia',
+    coordinates: [69.3451, 30.3753],
+    description: 'South Asian market for bulk API and intermediate supply.',
+  },
+  {
     country: 'Bangladesh',
     region: 'Asia',
     coordinates: [90.3563, 23.685],

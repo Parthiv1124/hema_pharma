@@ -16,6 +16,8 @@ export type TherapeuticArea =
   | 'cns'
   | 'other'
 
+export type ProductDocument = 'WHO-GMP' | 'Written Confirmation' | 'DMF'
+
 export interface Product {
   slug: string
   name: string
@@ -26,8 +28,12 @@ export interface Product {
   description: string
   molecularFormula?: string
   molecularWeight?: string
-  dmfStatus?: string
+  /** End application as printed in the company brochure */
+  endApplication?: string
+  /** Available specifications; 'IH' is an in-house specification */
   pharmacopeia?: string[]
+  /** Regulatory documentation available for this product */
+  documentation?: ProductDocument[]
   /** Parent API this intermediate is used to synthesise (intermediates only) */
   parentApi?: string
   available: boolean

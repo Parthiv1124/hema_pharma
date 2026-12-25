@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button'
 const categories = [
   {
     title: 'Active Pharmaceutical Ingredients',
-    count: '100+ Products',
+    count: 'Commercial APIs',
     icon: Pill,
     description: 'Wide range of APIs across therapeutic areas',
     href: '/products?category=api',
@@ -81,7 +81,7 @@ export function ProductHighlights() {
             Active Pharmaceutical Ingredients
           </h2>
           <p className="mt-3 text-lg text-gray-500">
-            100+ APIs across multiple therapeutic categories
+            50+ API &amp; Intermediate Products across multiple therapeutic categories
           </p>
         </motion.div>
 
