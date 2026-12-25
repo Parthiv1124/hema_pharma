@@ -1,0 +1,4 @@
+# Local secrets for `npx wrangler dev`. Copy to .dev.vars (git-ignored) and fill in.
+# In production this is a Worker secret: npx wrangler secret put CHA_PORTAL_KEY
+# The CRM must be given the same value (its CHA_PORTAL_KEY setting).
+CHA_PORTAL_KEY=
