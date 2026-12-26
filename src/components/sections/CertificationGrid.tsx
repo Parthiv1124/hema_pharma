@@ -133,6 +133,7 @@ function TiltCard({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={cardRef}
+      className="h-full"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       style={{
@@ -207,7 +208,7 @@ export function CertificationGrid() {
         </motion.div>
 
         {/* Certification Cards */}
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, i) => {
             const Icon = cert.icon
             const acc = accentMap[cert.accent as keyof typeof accentMap]
@@ -215,7 +216,7 @@ export function CertificationGrid() {
             return (
               <TiltCard key={cert.name}>
               <motion.div
-                className="group relative cursor-default"
+                className="group relative h-full cursor-default"
                 initial={{ opacity: 0, y: 40 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.55, delay: 0.06 * i, ease: [0.16, 1, 0.3, 1] }}
