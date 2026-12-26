@@ -8,6 +8,7 @@ import { Search, Grid3X3, List, ChevronRight, X, SlidersHorizontal } from 'lucid
 import { Container } from '@/components/ui/Container'
 import { Badge } from '@/components/ui/Badge'
 import { Tag } from '@/components/ui/Tag'
+import { ApiPortfolioTables } from '@/components/sections/ApiPortfolioTables'
 import {
   getAllProducts,
   getCategories,
@@ -16,6 +17,8 @@ import {
   therapeuticAreaLabels,
 } from '@/lib/products'
 import type { ProductCategory, TherapeuticArea, Product } from '@/types/product'
+
+const PRODUCT_LIST_ID = 'product-list'
 
 /* ─── JSON-LD (rendered in head via script tag) ─── */
 function ProductListJsonLd({ products }: { products: Product[] }) {
@@ -243,6 +246,13 @@ export default function ProductsPage() {
 
   const hasActiveFilters = searchQuery || categoryFilter || areaFilter
 
+  /* Menu links end in #product-list to skip the API tables. The list is only drawn
+     after the page has loaded, so the browser cannot jump to it by itself. */
+  useEffect(() => {
+    if (window.location.hash !== `#${PRODUCT_LIST_ID}` || window.scrollY > 100) return
+    document.getElementById(PRODUCT_LIST_ID)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   const clearAllFilters = () => {
     setLocalSearch('')
     updateParams({ q: '', category: '', area: '' })
@@ -283,8 +293,12 @@ export default function ProductsPage() {
         </Container>
       </section>
 
+      {/* ─── Commercial APIs and APIs Under Development ─── */}
+      <ApiPortfolioTables listId={PRODUCT_LIST_ID} />
+
+      <div id={PRODUCT_LIST_ID} className="scroll-mt-20 [overflow-anchor:none]">
       {/* ─── Filter Bar ─── */}
-      <div className="sticky top-0 z-30 border-b border-white/60 bg-white/80 backdrop-blur-xl shadow-[0_2px_16px_0_rgba(31,38,135,0.06)]">
+      <div className="sticky top-20 z-30 border-b border-white/60 bg-white/80 backdrop-blur-xl shadow-[0_2px_16px_0_rgba(31,38,135,0.06)]">
         <Container>
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3 py-4">
             {/* Search */}
@@ -444,6 +458,7 @@ export default function ProductsPage() {
           )}
         </Container>
       </section>
+      </div>
     </main>
   )
 }

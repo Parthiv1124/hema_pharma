@@ -18,10 +18,10 @@
 /product.html /products/ 301
 /hema-product.html /products/ 301
 /speciality-chemicals.html /products/ 301
-/active-pharmaceutical-ingredients.html /products/?category=api 301
-/api-intermediates.html /products/?category=intermediate 301
-/api-under-development.html /products/?category=development 301
-/sterile-api.html /products/?category=sterile 301
+/active-pharmaceutical-ingredients.html /products/?category=api#product-list 301
+/api-intermediates.html /products/?category=intermediate#product-list 301
+/api-under-development.html /products/?category=development#product-list 301
+/sterile-api.html /products/?category=sterile#product-list 301
 
 # Products whose name changed, or that had several pages
 /5-bromo-2-chloro-benzoic-acid.html /products/5-bromo-2-chlorobenzoic-acid/ 301

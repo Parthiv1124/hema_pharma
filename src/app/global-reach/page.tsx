@@ -10,7 +10,7 @@ import dynamic from 'next/dynamic'
 const MarketsMap = dynamic(() => import('@/components/markets/MarketsMap'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[480px] items-center justify-center rounded-2xl bg-slate-900">
+    <div className="flex aspect-[900/490] items-center justify-center rounded-2xl bg-white">
       <span className="text-sm text-slate-500">Loading map…</span>
     </div>
   ),
@@ -172,7 +172,7 @@ export default function GlobalReachPage() {
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-white md:text-4xl">Our Global Footprint</h2>
             <p className="mt-3 text-gray-300 max-w-xl mx-auto">
-              Highlighted regions represent our active markets — hover any marker to see details.
+              Highlighted regions represent our active markets — hover over or tap any marker to see details.
             </p>
           </div>
           <MarketsMap />

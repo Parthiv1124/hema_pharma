@@ -13,28 +13,28 @@ const categories = [
     count: 'Commercial APIs',
     icon: Pill,
     description: 'Wide range of APIs across therapeutic areas',
-    href: '/products?category=api',
+    href: '/products?category=api#product-list',
   },
   {
     title: 'Sterile APIs',
     count: 'Injectable Grade',
     icon: Syringe,
     description: 'Highest purity sterile manufacturing',
-    href: '/products?category=sterile',
+    href: '/products?category=sterile#product-list',
   },
   {
     title: 'API Intermediates',
     count: 'Custom Synthesis',
     icon: Atom,
     description: 'Key intermediates for API production',
-    href: '/products?category=intermediate',
+    href: '/products?category=intermediate#product-list',
   },
   {
     title: 'Under Development',
     count: 'Pipeline',
     icon: FlaskConical,
     description: 'Next-generation molecules in development',
-    href: '/products?category=development',
+    href: '/products?category=development#product-list',
   },
 ]
 
