@@ -6,5 +6,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com; font-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'
 
+# The CHA quote page is opened only from a link in our email: keep it out of search engines
+/cha-quote/*
+  X-Robots-Tag: noindex, nofollow
+
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
