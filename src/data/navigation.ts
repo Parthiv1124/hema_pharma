@@ -7,10 +7,10 @@ export const mainNavigation: NavItem[] = [
     label: 'Products',
     href: '/products',
     children: [
-      { label: 'Active Pharmaceutical Ingredients', href: '/products?category=api' },
-      { label: 'Sterile APIs', href: '/products?category=sterile' },
-      { label: 'API Intermediates', href: '/products?category=intermediate' },
-      { label: 'Under Development', href: '/products?category=development' },
+      { label: 'Active Pharmaceutical Ingredients', href: '/products?category=api#product-list' },
+      { label: 'Sterile APIs', href: '/products?category=sterile#product-list' },
+      { label: 'API Intermediates', href: '/products?category=intermediate#product-list' },
+      { label: 'Under Development', href: '/products?category=development#product-list' },
     ],
   },
   { label: 'Infrastructure', href: '/infrastructure' },
@@ -29,8 +29,8 @@ export const footerQuickLinks: NavItem[] = [
 ]
 
 export const footerProductLinks: NavItem[] = [
-  { label: 'Active Pharmaceutical Ingredients', href: '/products?category=api' },
-  { label: 'Sterile APIs', href: '/products?category=sterile' },
-  { label: 'API Intermediates', href: '/products?category=intermediate' },
-  { label: 'Under Development', href: '/products?category=development' },
+  { label: 'Active Pharmaceutical Ingredients', href: '/products?category=api#product-list' },
+  { label: 'Sterile APIs', href: '/products?category=sterile#product-list' },
+  { label: 'API Intermediates', href: '/products?category=intermediate#product-list' },
+  { label: 'Under Development', href: '/products?category=development#product-list' },
 ]

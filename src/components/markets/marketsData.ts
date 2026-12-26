@@ -106,7 +106,7 @@ export const markets: Market[] = [
   {
     country: 'Russia',
     region: 'Europe',
-    coordinates: [105.3188, 61.524],
+    coordinates: [37.6173, 55.7558], // Moscow, so the marker sits in Europe
     description: 'Large domestic market with significant demand for cost-competitive APIs.',
   },
 

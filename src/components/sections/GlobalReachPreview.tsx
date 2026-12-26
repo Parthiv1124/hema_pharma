@@ -11,7 +11,7 @@ import dynamic from 'next/dynamic'
 const MarketsMap = dynamic(() => import('@/components/markets/MarketsMap'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[480px] items-center justify-center rounded-2xl bg-[#1e3a8a]">
+    <div className="flex aspect-[900/490] items-center justify-center rounded-2xl bg-white">
       <span className="text-sm text-slate-500">Loading map…</span>
     </div>
   ),

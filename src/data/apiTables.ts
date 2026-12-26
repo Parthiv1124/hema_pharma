@@ -1,0 +1,56 @@
+/**
+ * Order of the "Commercial APIs" and "APIs Under Development" tables on the
+ * products page, as printed in the company's API list. Names, specifications and
+ * documentation come from products.ts, so the tables and product pages always agree.
+ */
+export const commercialApiSlugs = [
+  'rifaximin',
+  'febuxostat',
+  'nebivolol-hydrochloride',
+  'telmisartan',
+  'hydrochlorothiazide',
+  'mirabegron',
+  'tamsulosin-hydrochloride',
+  'quetiapine-fumarate',
+  'teneligliptin',
+  'vildagliptin',
+  'sitagliptin',
+  'dapagliflozin',
+  'empagliflozin',
+  'clotrimazole',
+  'fluconazole',
+  'luliconazole',
+  'voriconazole',
+  'voriconazole-sterile',
+  'itraconazole',
+  'levocetirizine-dihydrochloride',
+  'cetirizine-hydrochloride',
+  'hydroxyzine-hydrochloride',
+  'ambroxol-hydrochloride',
+  'dextromethorphan-hydrobromide',
+  'doxofylline',
+  'abiraterone-acetate',
+  'nintedanib-esylate',
+  'furosemide',
+  'pregabalin',
+  'methimazole',
+  'piroctone-olamine',
+]
+
+export const developmentApiSlugs = [
+  'linagliptin',
+  'brexpiprazole',
+  'fusidic-acid',
+  'vonoprazan',
+  'carbamazepine',
+  'oxcarbazepine',
+  'mirogabalin-besylate',
+  'perindopril',
+  'bilastine',
+  'brivaracetam',
+  'montelukast-sodium',
+  'carbamizole',
+  'linezolid',
+  'silodosin',
+  'roxadustat',
+]

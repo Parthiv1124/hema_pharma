@@ -1,55 +1,44 @@
 'use client'
 
-import { useState, memo, useCallback } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
+import { cn } from '@/lib/utils'
 import { markets, regions, type Market, type Region } from './marketsData'
 
-// ─── Hand-tuned pin positions (% of the map image) ─────────────────────────
-// Calibrated for public/images/world-map.png (1050×600, Robinson-style)
-const pinPositions: Record<string, { x: number; y: number }> = {
-  // Latin America
-  'Brazil': { x: 35.5, y: 62.0 },
-  'Mexico': { x: 21.1, y: 38.3 },
-  'Peru': { x: 28.8, y: 55.0 },
-  'Chile': { x: 30.3, y: 68.3 },
-  'Guatemala': { x: 22.7, y: 42.0 },
-  'Argentina': { x: 31.9, y: 71.0 },
-
-  // Africa
-  'Kenya': { x: 53.2, y: 53.7 },
-  'Uganda': { x: 53.3, y: 47.3 },
-  'Egypt': { x: 54.4, y: 33.3 },
-
-  // Middle East
-  'Saudi Arabia': { x: 56.5, y: 43.3 },
-
-  // Europe
-  'Germany': { x: 48.6, y: 28.0 },
-  'Switzerland': { x: 47.6, y: 30.3 },
-  'Spain': { x: 45.6, y: 25.7 },
-  'Russia': { x: 62.9, y: 14.0 },
-
-  // Asia
-  'South Korea': { x: 77.9, y: 34.7 },
-  'China': { x: 70.2, y: 28.3 },
-  'Indonesia': { x: 69.0, y: 52.7 },
-  'Vietnam': { x: 72.1, y: 36.7 },
-  'Thailand': { x: 70.2, y: 38.3 },
-  'Bangladesh': { x: 65.9, y: 37.7 },
-  'Uzbekistan': { x: 62.9, y: 24.3 },
+/* ─── Placing a country on the map picture ───
+   Turns longitude and latitude into a position on public/images/world-map.png (1050 × 600),
+   in percent, so markers stay on their country at every screen size. The numbers come from
+   matching 25 coastline points (Cape Horn, southern India, Florida, …) to the picture;
+   they land within about 2 px on average. If the picture changes, they must be redone. */
+function placeOnMap([longitude, latitude]: [number, number]) {
+  const lon = longitude / 180
+  const lat = latitude / 90
+  const x = 490.171 + lon * (432.488 + 7.798 * lat ** 2 - 23.218 * lat ** 4)
+  const y = 340.44 - 256.941 * lat - 29.469 * lat ** 3 - 68.636 * lat ** 5
+  return { x: (x / 1050) * 100, y: (y / 600) * 100 }
 }
 
-// ─── Gold Pin SVG (teardrop marker) ─────────────────────────────────────────
-function GoldPin({ size = 22 }: { size?: number }) {
+/* The picture has wide empty margins; this is the part that is shown, in its own pixels */
+const VIEW = { left: 66, top: 36, width: 900, height: 490 }
+const pictureStyle = {
+  width: `${(1050 / VIEW.width) * 100}%`,
+  left: `${(-VIEW.left / VIEW.width) * 100}%`,
+  top: `${(-VIEW.top / VIEW.height) * 100}%`,
+}
+
+/** The same position, in percent of the visible part */
+function placeInView(coordinates: [number, number]) {
+  const { x, y } = placeOnMap(coordinates)
+  return {
+    x: ((x * 10.5 - VIEW.left) / VIEW.width) * 100,
+    y: ((y * 6 - VIEW.top) / VIEW.height) * 100,
+  }
+}
+
+function GoldPin({ className }: { className?: string }) {
   return (
-    <svg
-      width={size}
-      height={size * 1.4}
-      viewBox="0 0 24 34"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg viewBox="0 0 24 34" fill="none" className={className} aria-hidden="true">
       <path
         d="M12 0C5.373 0 0 5.373 0 12c0 9 12 22 12 22s12-13 12-22c0-6.627-5.373-12-12-12z"
         fill="#F5A623"
@@ -59,183 +48,123 @@ function GoldPin({ size = 22 }: { size?: number }) {
   )
 }
 
-// ─── Tooltip ────────────────────────────────────────────────────────────────
-interface TooltipProps {
-  market: Market
-  x: number
-  y: number
-}
-
-const Tooltip = memo(function Tooltip({ market, x, y }: TooltipProps) {
+function Tooltip({ market }: { market: Market }) {
+  const { x, y } = placeInView(market.coordinates)
+  const below = y < 45
   return (
     <motion.div
-      key={market.country}
-      initial={{ opacity: 0, scale: 0.9, y: 6 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.9, y: 6 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="pointer-events-none fixed z-50"
-      style={{ left: x, top: y, transform: 'translate(-50%, -110%)' }}
+      className={cn(
+        'pointer-events-none absolute z-20 w-56 -translate-x-1/2 rounded-xl border border-white/10 bg-slate-900/95 px-4 py-3 shadow-2xl',
+        below ? 'mt-2' : '-mt-9 -translate-y-full'
+      )}
+      // Kept inside the map's edges on narrow screens
+      style={{ left: `clamp(7rem, ${x}%, calc(100% - 7rem))`, top: `${y}%` }}
     >
-      <div
-        className="min-w-[180px] max-w-[240px] rounded-xl border border-white/10 px-4 py-3 shadow-2xl"
-        style={{
-          background: 'rgba(15, 23, 42, 0.92)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-        }}
-      >
-        <p className="text-sm font-semibold text-sky-400">{market.country}</p>
-        <p className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-slate-400">
-          {market.region}
-        </p>
-        <p className="mt-2 text-xs leading-snug text-slate-300">{market.description}</p>
-      </div>
+      <p className="text-sm font-semibold text-sky-400">{market.country}</p>
+      <p className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-slate-400">
+        {market.region}
+      </p>
+      <p className="mt-2 text-xs leading-snug text-slate-300">{market.description}</p>
     </motion.div>
   )
-})
-
-// ─── Animated Pin ───────────────────────────────────────────────────────────
-interface PinProps {
-  market: Market
-  onEnter: (m: Market, x: number, y: number) => void
-  onLeave: () => void
-  delay: number
 }
 
-const Pin = memo(function Pin({ market, onEnter, onLeave, delay }: PinProps) {
-  const pos = pinPositions[market.country]
-  if (!pos) return null
-
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent) => onEnter(market, e.clientX, e.clientY),
-    [market, onEnter],
-  )
-
-  return (
-    <motion.div
-      className="absolute cursor-pointer"
-      style={{
-        left: `${pos.x}%`,
-        top: `${pos.y}%`,
-        transform: 'translate(-50%, -100%)',
-      }}
-      initial={{ opacity: 0, y: -10, scale: 0 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0 }}
-      transition={{ duration: 0.4, delay, type: 'spring', stiffness: 260, damping: 20 }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={onLeave}
-      whileHover={{ scale: 1.25, y: -2 }}
-    >
-      <GoldPin size={20} />
-    </motion.div>
-  )
-})
-
-// ─── Region Filter ──────────────────────────────────────────────────────────
-interface FilterBarProps {
-  active: Region
-  onChange: (r: Region) => void
-}
-
-const FilterBar = memo(function FilterBar({ active, onChange }: FilterBarProps) {
-  return (
-    <div className="flex flex-wrap justify-center gap-2">
-      {regions.map((r) => (
-        <button
-          key={r}
-          onClick={() => onChange(r)}
-          className={[
-            'relative rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200',
-            active === r
-              ? 'text-white'
-              : 'border border-white/10 text-slate-400 hover:border-sky-400/40 hover:text-sky-400',
-          ].join(' ')}
-        >
-          {active === r && (
-            <motion.span
-              layoutId="pill"
-              className="absolute inset-0 rounded-full bg-sky-500"
-              transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            />
-          )}
-          <span className="relative">{r}</span>
-        </button>
-      ))}
-    </div>
-  )
-})
-
-// ─── Main Component ─────────────────────────────────────────────────────────
 export default function MarketsMap() {
   const [activeRegion, setActiveRegion] = useState<Region>('All')
-  const [tooltip, setTooltip] = useState<{ market: Market; x: number; y: number } | null>(null)
+  const [selected, setSelected] = useState<Market | null>(null)
 
-  const visibleMarkets =
-    activeRegion === 'All' ? markets : markets.filter((m) => m.region === activeRegion)
-
-  const handleEnter = useCallback((market: Market, x: number, y: number) => {
-    setTooltip({ market, x, y })
-  }, [])
-
-  const handleLeave = useCallback(() => setTooltip(null), [])
-
-  const handleRegion = useCallback((r: Region) => {
-    setTooltip(null)
-    setActiveRegion(r)
-  }, [])
+  const visibleMarkets = (
+    activeRegion === 'All' ? [...markets] : markets.filter((m) => m.region === activeRegion)
+  ).sort((a, b) => b.coordinates[1] - a.coordinates[1]) // southern pins overlap northern ones
 
   return (
     <div className="relative w-full select-none">
-      {/* Region Filter */}
-      <FilterBar active={activeRegion} onChange={handleRegion} />
+      <div className="flex flex-wrap justify-center gap-2">
+        {regions.map((r) => (
+          <button
+            key={r}
+            onClick={() => {
+              setSelected(null)
+              setActiveRegion(r)
+            }}
+            aria-pressed={activeRegion === r}
+            className={cn(
+              'relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200',
+              activeRegion === r
+                ? 'text-white'
+                : 'border border-white/40 text-white/90 hover:border-white hover:text-white'
+            )}
+          >
+            {activeRegion === r && (
+              <motion.span
+                layoutId="pill"
+                className="absolute inset-0 rounded-full bg-[#0c2d6b]"
+                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className="relative">{r}</span>
+          </button>
+        ))}
+      </div>
 
-      {/* Map */}
-      <motion.div
-        className="relative mt-8 overflow-hidden rounded-2xl"
-        style={{ background: '#0f172a' }}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="relative w-full">
+      <div className="relative mt-8">
+        <div
+          className="relative overflow-hidden rounded-2xl bg-white"
+          style={{ aspectRatio: `${VIEW.width} / ${VIEW.height}` }}
+        >
           <Image
             src="/images/world-map.png"
-            alt="World Map"
+            alt="World map with a marker on each country we deliver to"
             width={1050}
             height={600}
-            className="w-full h-auto"
+            className="absolute h-auto max-w-none"
+            style={pictureStyle}
             priority
           />
-
-          {/* Pin Overlay */}
-          <AnimatePresence mode="popLayout">
-            {visibleMarkets.map((m, i) => (
-              <Pin
-                key={m.country}
-                market={m}
-                onEnter={handleEnter}
-                onLeave={handleLeave}
-                delay={i * 0.06}
-              />
-            ))}
+          <AnimatePresence>
+            {visibleMarkets.map((market) => {
+              const { x, y } = placeInView(market.coordinates)
+              return (
+                /* The outer box holds the tip of the pin on the country. The animation runs on the
+                   inner button, because it replaces any transform on the element it animates. */
+                <div
+                  key={market.country}
+                  className="absolute w-[clamp(9px,2%,24px)] -translate-x-1/2 -translate-y-full"
+                  style={{ left: `${x}%`, top: `${y}%` }}
+                >
+                  <motion.button
+                    type="button"
+                    aria-label={market.country}
+                    className="relative block w-full origin-bottom cursor-pointer before:absolute before:-inset-1"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    whileHover={{ scale: 1.25 }}
+                    transition={{ duration: 0.3 }}
+                    onMouseEnter={() => setSelected(market)}
+                    onMouseLeave={() => setSelected(null)}
+                    onFocus={() => setSelected(market)}
+                    onBlur={() => setSelected(null)}
+                    onClick={() => setSelected(market)}
+                  >
+                    <GoldPin className="block h-auto w-full" />
+                  </motion.button>
+                </div>
+              )
+            })}
           </AnimatePresence>
         </div>
-      </motion.div>
+        <AnimatePresence>
+          {selected && <Tooltip key={selected.country} market={selected} />}
+        </AnimatePresence>
+      </div>
 
-      {/* Tooltip portal */}
-      <AnimatePresence>
-        {tooltip && (
-          <Tooltip market={tooltip.market} x={tooltip.x} y={tooltip.y} />
-        )}
-      </AnimatePresence>
-
-      {/* Legend */}
       <div className="mt-6 flex items-center justify-center gap-2">
-        <GoldPin size={14} />
-        <span className="text-xs text-slate-400">API delivery markets</span>
+        <GoldPin className="h-5 w-3.5" />
+        <span className="text-xs text-white/90">API delivery markets</span>
       </div>
     </div>
   )
