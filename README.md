@@ -43,7 +43,7 @@ back in.
 | `PUT /api/cha-portal/requests/{uid}` | CRM | Files or replaces a request and its links; `closed` and `revoke` switch links off |
 | `DELETE /api/cha-portal/requests/{uid}` | CRM | Removes a request, its links and its quotations |
 | `GET /api/cha-portal/submissions?after=<id>&limit=<n>` | CRM | The quotations received after the last one it read |
-| `GET /api/cha-quote` | The page | The request a link opens (never an earlier quotation's figures) |
+| `GET /api/cha-quote` | The page | The request a link opens and the quotation last sent through that link, so it can be changed |
 | `POST /api/cha-quote` | The page | Saves a quotation; at most 25 per link, none once the request is closed |
 
 The CRM routes need `Authorization: Bearer <CHA_PORTAL_KEY>`. The page routes need

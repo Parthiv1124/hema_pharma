@@ -434,16 +434,19 @@ async function findByToken(request, db) {
 
 async function getQuoteRequest(db, link) {
   const sent = await db
-    .prepare('SELECT COUNT(*) AS n, MAX(received_at) AS last_at FROM cha_submissions WHERE token_hash = ?')
+    .prepare(
+      `SELECT received_at, payload, (SELECT COUNT(*) FROM cha_submissions WHERE token_hash = ?1) AS n
+       FROM cha_submissions WHERE token_hash = ?1 ORDER BY id DESC LIMIT 1`
+    )
     .bind(link.tokenHash)
     .first()
-  // Deliberately no figures from an earlier quotation: whoever holds the link
-  // can send a new one, but cannot read back what was sent before.
+  // The page opens on what this link last sent, so the CHA can see it and
+  // change it. Only ever this link's own quotation, never another CHA's.
   return json(200, {
     ...link.doc,
     closed: link.closed,
     vendorName: link.vendorName,
-    submitted: sent?.n ? { count: sent.n, lastAt: sent.last_at } : null,
+    submitted: sent ? { count: sent.n, lastAt: sent.received_at, quote: JSON.parse(sent.payload) } : null,
   })
 }
 
