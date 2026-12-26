@@ -89,15 +89,15 @@ function MarqueeRow({ items, reverse = false }: { items: typeof partners; revers
         {[...items, ...items].map((partner, i) => (
           <div
             key={`${partner.name}-${i}`}
-            className="flex h-16 w-44 shrink-0 items-center justify-center rounded-xl px-4 grayscale transition-all duration-300 hover:grayscale-0 hover:-translate-y-0.5 hover:bg-white/80 bg-white/60 backdrop-blur-md border border-white/80"
+            className="flex h-28 w-52 shrink-0 items-center justify-center rounded-xl bg-white p-4 transition-transform duration-300 hover:-translate-y-0.5 sm:h-32 sm:w-60 sm:p-5"
             style={{ boxShadow: '0 2px 8px rgba(14,64,143,0.05)' }}
           >
             <Image
               src={partner.logo}
               alt={partner.name}
-              width={140}
-              height={48}
-              className="object-contain max-h-10 w-auto"
+              width={200}
+              height={88}
+              className="h-full w-full object-contain"
               unoptimized
             />
           </div>
