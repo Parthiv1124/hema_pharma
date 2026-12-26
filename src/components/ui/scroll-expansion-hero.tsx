@@ -9,6 +9,7 @@ import {
   WheelEvent,
 } from 'react';
 import Image from 'next/image';
+import { ArrowDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface ScrollExpandMediaProps {
@@ -19,7 +20,6 @@ interface ScrollExpandMediaProps {
   title?: string;
   date?: string;
   scrollToExpand?: string;
-  textBlend?: boolean;
   children?: ReactNode;
 }
 
@@ -31,7 +31,6 @@ const ScrollExpandMedia = ({
   title,
   date,
   scrollToExpand,
-  textBlend,
   children,
 }: ScrollExpandMediaProps) => {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
@@ -160,12 +159,33 @@ const ScrollExpandMedia = ({
     return () => window.removeEventListener('resize', checkIfMobile);
   }, []);
 
-  const mediaWidth = 300 + scrollProgress * (isMobileState ? 650 : 1250);
-  const mediaHeight = 400 + scrollProgress * (isMobileState ? 200 : 400);
-  const textTranslateX = scrollProgress * (isMobileState ? 180 : 150);
-
-  const firstWord = title ? title.split(' ')[0] : '';
-  const restOfTitle = title ? title.split(' ').slice(1).join(' ') : '';
+  // The media box starts small in the bottom-right corner and grows to fill the
+  // screen below the menu bar. Percentages are of the full-height hero area; the
+  // pixel amounts taken off the starting height keep it clear of the headline.
+  const p = scrollProgress;
+  const start = isMobileState
+    ? {
+        width: '78%',
+        height: 'max(140px, min(38%, 100% - 410px))',
+        inset: '20px',
+      }
+    : {
+        width: 'clamp(320px, 42%, 680px)',
+        height: 'clamp(140px, min(25vw, 100% - 400px), 410px)',
+        inset: 'clamp(24px, 3.5vw, 56px)',
+      };
+  const endWidth = 'min(95%, 1550px)';
+  const endHeight = isMobileState
+    ? 'min(100% - 120px, 600px)'
+    : 'min(100% - 120px, 800px)';
+  const mix = (from: string, to: string) =>
+    `calc(${1 - p} * ${from} + ${p} * ${to})`;
+  const mediaBox = {
+    width: mix(start.width, endWidth),
+    height: mix(start.height, endHeight),
+    right: mix(start.inset, `(100% - ${endWidth}) / 2`),
+    bottom: mix(start.inset, `(100% - 88px - ${endHeight}) / 2`),
+  };
 
   return (
     <div
@@ -196,15 +216,38 @@ const ScrollExpandMedia = ({
             <div className='absolute inset-0 bg-gradient-to-b from-navy-950/60 via-navy-950/40 to-navy-950/55' />
           </motion.div>
 
-          <div className='container mx-auto flex flex-col items-center justify-start relative z-10'>
-            <div className='flex flex-col items-center justify-center w-full h-[100dvh] relative'>
+          <div className='relative z-10 w-full'>
+            <div className='relative h-[100dvh] w-full overflow-hidden'>
+              {/* Headline, top left. Slides away as the media expands. */}
               <div
-                className='absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-none rounded-2xl'
+                className='absolute left-0 top-0 z-0 px-5 pt-28 text-left transition-none sm:px-8 md:pt-32 lg:px-14'
                 style={{
-                  width: `${mediaWidth}px`,
-                  height: `${mediaHeight}px`,
-                  maxWidth: '95vw',
-                  maxHeight: '85vh',
+                  opacity: Math.max(0, 1 - p * 2),
+                  transform: `translateX(-${p * 30}vw)`,
+                }}
+              >
+                {date && (
+                  <p className='text-sm font-semibold uppercase tracking-[0.18em] text-sky-100 md:text-base'>
+                    {date}
+                  </p>
+                )}
+                {title && (
+                  <h1 className='mt-4 max-w-[12ch] text-4xl font-bold leading-[1.1] text-white [text-shadow:0_2px_16px_rgba(2,12,27,0.55)] sm:max-w-[23ch] md:text-5xl lg:text-6xl'>
+                    {title}
+                  </h1>
+                )}
+                {scrollToExpand && (
+                  <p className='mt-6 inline-flex items-center gap-2 font-medium text-sky-100'>
+                    {scrollToExpand}
+                    <ArrowDown className='h-4 w-4' aria-hidden='true' />
+                  </p>
+                )}
+              </div>
+
+              <div
+                className='absolute z-10 rounded-xl ring-1 ring-white/25 transition-none'
+                style={{
+                  ...mediaBox,
                   boxShadow: '0px 0px 50px rgba(0, 0, 0, 0.3)',
                 }}
               >
@@ -262,8 +305,8 @@ const ScrollExpandMedia = ({
 
                       <motion.div
                         className='absolute inset-0 bg-navy-950 rounded-xl'
-                        initial={{ opacity: 0.35 }}
-                        animate={{ opacity: 0.35 - scrollProgress * 0.3 }}
+                        initial={{ opacity: 0.12 }}
+                        animate={{ opacity: 0.12 - scrollProgress * 0.07 }}
                         transition={{ duration: 0.2 }}
                       />
                     </div>
@@ -286,55 +329,19 @@ const ScrollExpandMedia = ({
                     />
                   </div>
                 )}
-
-                <div className='flex flex-col items-center text-center relative z-10 mt-4 transition-none'>
-                  {date && (
-                    <p
-                      className='text-2xl text-sky-100'
-                      style={{ transform: `translateX(-${textTranslateX}vw)` }}
-                    >
-                      {date}
-                    </p>
-                  )}
-                  {scrollToExpand && (
-                    <p
-                      className='text-sky-100 font-medium text-center'
-                      style={{ transform: `translateX(${textTranslateX}vw)` }}
-                    >
-                      {scrollToExpand}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div
-                className={`flex items-center justify-center text-center gap-4 w-full relative z-10 transition-none flex-col ${
-                  textBlend ? 'mix-blend-difference' : 'mix-blend-normal'
-                }`}
-              >
-                <motion.h2
-                  className='text-4xl md:text-5xl lg:text-6xl font-bold text-white [text-shadow:0_2px_16px_rgba(2,12,27,0.55)] transition-none'
-                  style={{ transform: `translateX(-${textTranslateX}vw)` }}
-                >
-                  {firstWord}
-                </motion.h2>
-                <motion.h2
-                  className='text-4xl md:text-5xl lg:text-6xl font-bold text-center text-white [text-shadow:0_2px_16px_rgba(2,12,27,0.55)] transition-none'
-                  style={{ transform: `translateX(${textTranslateX}vw)` }}
-                >
-                  {restOfTitle}
-                </motion.h2>
               </div>
             </div>
 
-            <motion.section
-              className='flex flex-col w-full px-8 py-10 md:px-16 lg:py-20'
-              initial={{ opacity: 0 }}
-              animate={{ opacity: showContent ? 1 : 0 }}
-              transition={{ duration: 0.7 }}
-            >
-              {children}
-            </motion.section>
+            {children && (
+              <motion.section
+                className='container mx-auto flex flex-col w-full px-8 py-10 md:px-16 lg:py-20'
+                initial={{ opacity: 0 }}
+                animate={{ opacity: showContent ? 1 : 0 }}
+                transition={{ duration: 0.7 }}
+              >
+                {children}
+              </motion.section>
+            )}
           </div>
         </div>
       </section>
