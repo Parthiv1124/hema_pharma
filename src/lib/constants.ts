@@ -6,7 +6,7 @@ export const SITE_DESCRIPTION =
 export const CONTACT = {
   address:
     'Plot No. 6201/A&B, Opp. Ewac Alloys Ltd., GIDC Estate, Ankleshwar - 393002, Gujarat, India',
-  phone: '+91 93161 07473',
+  phone: '+91 92271 31189',
   email: 'office@hemapharma.com',
   linkedin: 'https://www.linkedin.com/company/hema-pharmaceuticals-pvt-ltd/',
 } as const

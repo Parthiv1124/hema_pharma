@@ -1,5 +1,8 @@
 # Old hemapharma.com page addresses -> matching pages on this site
 
+# Brochure address used by the QR code in the footer and on printed material
+/images/hema-pharma-final-brochure.pdf /hema-pharma-brochure.pdf 301
+
 # Main pages
 /about-us.html /about/ 301
 /capabilities.html /capabilities/ 301
