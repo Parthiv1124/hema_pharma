@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AlertCircle, CheckCircle, Info, Plus, Send, Trash2 } from 'lucide-react'
+import { AlertCircle, CheckCircle, Plus, Send, Trash2 } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { CONTACT } from '@/lib/constants'
 
@@ -37,7 +37,21 @@ interface QuoteRequest {
   charges: Charge[]
   weightHintKg: number | null
   gstPercent: number | null
-  submitted: { count: number; lastAt: string } | null
+  /** What this link last sent, if anything: the form opens on it */
+  submitted: { count: number; lastAt: string; quote: SentQuote } | null
+}
+
+/** A quotation as the API takes it and gives it back. */
+interface SentQuote {
+  submitter: { name: string | null; email: string | null; phone: string | null }
+  chargeableWeightKg: number | null
+  usdRate: number | null
+  gstPercent: number | null
+  lines: { key: string | null; label: string; amount: number; currency: Currency; basis: Basis; note: string | null }[]
+  carrier: string | null
+  transitTime: string | null
+  validUntil: string | null
+  remarks: string | null
 }
 
 /** One line of the charges table. `key` is null for a charge the CHA added. */
@@ -51,7 +65,7 @@ interface Row {
   note: string
 }
 
-type View = 'loading' | 'invalid' | 'error' | 'ready' | 'sent'
+type View = 'loading' | 'invalid' | 'error' | 'ready'
 
 const DEFAULT_GST_PERCENT = 18
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -61,6 +75,17 @@ const typed = (value: string) => (value.trim() === '' ? null : Number(value))
 
 /** Rounded to the paisa. */
 const toPaise = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
+
+/** A quotation as text, so that two can be compared: blank and null read alike. */
+const comparable = (q: SentQuote) =>
+  JSON.stringify([
+    [q.submitter.name, q.submitter.email, q.submitter.phone].map((v) => v || null),
+    q.chargeableWeightKg,
+    q.usdRate,
+    q.gstPercent,
+    q.lines.map((l) => [l.key, l.label, l.amount, l.currency, l.basis, l.note || null]),
+    [q.carrier, q.transitTime, q.validUntil, q.remarks].map((v) => v || null),
+  ])
 
 /** 19510 -> "19,510.00" (Indian digit grouping) */
 const rupees = (n: number) =>
@@ -122,13 +147,20 @@ export function QuoteForm() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState('')
   const [sending, setSending] = useState(false)
-  const [receivedAt, setReceivedAt] = useState('')
+  // True once a quotation has gone from this visit, for the thank-you wording
+  const [justSent, setJustSent] = useState(false)
+  // What the last quotation said, to tell whether anything has been changed since
+  const [sentBody, setSentBody] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     const token = tokenFromAddress()
     tokenRef.current = token
     // Forget the request a previous link opened, so nothing of it stays on screen
     setRequest(null)
+    setJustSent(false)
+    setSentBody(null)
+    setErrors({})
+    setFormError('')
     if (!token) {
       setView('invalid')
       return
@@ -149,20 +181,47 @@ export function QuoteForm() {
       }
       const data = (await res.json()) as QuoteRequest
       setRequest(data)
-      // One row per charge we asked for, in our order, ready to fill in
-      setRows(
-        data.charges.map((charge) => ({
-          id: nextRowId.current++,
-          key: charge.key,
-          label: charge.label,
-          amount: '',
-          currency: charge.currency,
-          basis: charge.basis,
-          note: '',
-        }))
-      )
-      setWeight(data.weightHintKg ? String(data.weightHintKg) : '')
-      setGst(plain(data.gstPercent ?? DEFAULT_GST_PERCENT))
+      // One row per charge we asked for, in our order, holding what this link
+      // sent before if it did; then the charges the CHA added itself
+      const sent = data.submitted?.quote ?? null
+      const sentFor = new Map(sent?.lines.filter((l) => l.key !== null).map((l) => [l.key, l]))
+      setRows([
+        ...data.charges.map((charge) => {
+          const line = sentFor.get(charge.key)
+          return {
+            id: nextRowId.current++,
+            key: charge.key,
+            label: charge.label,
+            amount: line ? String(line.amount) : '',
+            currency: line?.currency ?? charge.currency,
+            basis: line?.basis ?? charge.basis,
+            note: line?.note ?? '',
+          }
+        }),
+        ...(sent?.lines ?? [])
+          .filter((l) => l.key === null)
+          .map((l) => ({
+            id: nextRowId.current++,
+            key: null,
+            label: l.label,
+            amount: String(l.amount),
+            currency: l.currency,
+            basis: l.basis,
+            note: l.note ?? '',
+          })),
+      ])
+      const weightKg = sent ? sent.chargeableWeightKg : data.weightHintKg
+      setWeight(weightKg ? String(weightKg) : '')
+      setUsdRate(sent?.usdRate ? String(sent.usdRate) : '')
+      setGst(String(sent?.gstPercent ?? data.gstPercent ?? DEFAULT_GST_PERCENT))
+      setCarrier(sent?.carrier ?? '')
+      setTransitTime(sent?.transitTime ?? '')
+      setValidUntil(sent?.validUntil ?? '')
+      setRemarks(sent?.remarks ?? '')
+      setName(sent?.submitter.name ?? '')
+      setEmail(sent?.submitter.email ?? '')
+      setPhone(sent?.submitter.phone ?? '')
+      setSentBody(sent ? comparable(sent) : null)
       setView('ready')
     } catch {
       setView('error')
@@ -226,6 +285,27 @@ export function QuoteForm() {
 
   // ─── Sending ───
 
+  /** The quotation as it is sent. Rows left blank are not part of it. */
+  const quotation = () => ({
+    submitter: { name: name.trim(), email: email.trim(), phone: phone.trim() },
+    chargeableWeightKg: weightKg,
+    usdRate: needsRate ? rate : null,
+    gstPercent,
+    lines: filled.map((row) => ({
+      key: row.key,
+      label: row.label.trim(),
+      amount: Number(row.amount),
+      currency: row.currency,
+      basis: row.basis,
+      note: row.note.trim(),
+    })),
+    carrier: carrier.trim(),
+    transitTime: transitTime.trim(),
+    validUntil: validUntil || null,
+    remarks: remarks.trim(),
+  })
+  const unchanged = sentBody !== null && comparable(quotation()) === sentBody
+
   function check() {
     const found: Record<string, string> = {}
     if (!name.trim()) found.name = 'Please enter your name'
@@ -254,7 +334,7 @@ export function QuoteForm() {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    if (sending) return
+    if (sending || unchanged) return
     setFormError('')
     const found = check()
     setErrors(found)
@@ -266,6 +346,7 @@ export function QuoteForm() {
     }
 
     setSending(true)
+    const body = quotation()
     try {
       const res = await fetch('/api/cha-quote', {
         method: 'POST',
@@ -274,35 +355,20 @@ export function QuoteForm() {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          submitter: { name: name.trim(), email: email.trim(), phone: phone.trim() },
-          chargeableWeightKg: weightKg,
-          usdRate: needsRate ? rate : null,
-          gstPercent,
-          // Rows left blank are not sent
-          lines: filled.map((row) => ({
-            key: row.key,
-            label: row.label.trim(),
-            amount: Number(row.amount),
-            currency: row.currency,
-            basis: row.basis,
-            note: row.note.trim(),
-          })),
-          carrier: carrier.trim(),
-          transitTime: transitTime.trim(),
-          validUntil: validUntil || null,
-          remarks: remarks.trim(),
-        }),
+        body: JSON.stringify(body),
       })
       const answer = (await res.json().catch(() => ({}))) as { receivedAt?: string; message?: string }
 
       if (res.status === 201) {
         const at = answer.receivedAt ?? new Date().toISOString()
-        setReceivedAt(at)
+        // The form stays as it is, so the CHA sees what it sent and can change it
         setRequest((current) =>
-          current ? { ...current, submitted: { count: (current.submitted?.count ?? 0) + 1, lastAt: at } } : current
+          current
+            ? { ...current, submitted: { count: (current.submitted?.count ?? 0) + 1, lastAt: at, quote: body } }
+            : current
         )
-        setView('sent')
+        setSentBody(comparable(body))
+        setJustSent(true)
         window.scrollTo({ top: 0, behavior: 'instant' })
       } else if (res.status === 404) {
         setView('invalid')
@@ -390,48 +456,39 @@ export function QuoteForm() {
             />
           )}
 
-          {view === 'sent' && request && (
-            <div className={`${cardClass} flex flex-col items-center py-12 text-center`} role="status">
-              <CheckCircle className="mb-4 h-16 w-16 text-green-500" />
-              <h2 className="text-2xl font-bold text-gray-900">
-                Thank you — your quotation has reached Hema Pharmaceuticals
-              </h2>
-              <p className="mt-3 max-w-xl text-gray-600">
-                We received it on {formatMoment(receivedAt)} for request {request.reqNo}. If anything changes, you can
-                send a revised quotation from the same link; it replaces this one.
-              </p>
-              <button
-                type="button"
-                onClick={() => setView('ready')}
-                className="mt-6 rounded-full border-2 border-brand-500 px-6 py-2 text-sm font-semibold text-brand-600 transition-colors hover:bg-brand-50"
-              >
-                Send a revised quotation
-              </button>
-            </div>
-          )}
-
           {view === 'ready' && request && (
             <div className="space-y-6">
+              {/* ─── Already sent: what was received, and that it can be changed ─── */}
+              {request.submitted && !request.closed && (
+                <div
+                  className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-5 text-sm text-gray-800"
+                  role="status"
+                >
+                  <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
+                  <div>
+                    <p className="text-base font-semibold text-gray-900">
+                      {!justSent
+                        ? 'You have already sent this quotation'
+                        : request.submitted.count > 1
+                          ? 'Thank you — your updated quotation has reached Hema Pharmaceuticals'
+                          : 'Thank you — your quotation has reached Hema Pharmaceuticals'}
+                    </p>
+                    <p className="mt-1">
+                      Received on {formatMoment(request.submitted.lastAt)}. The values you sent are shown below.
+                    </p>
+                    <p className="mt-1">
+                      <strong>Note:</strong> you can still change any value. Edit it below and press “Update
+                      quotation” — the new value will be sent to Hema.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {/* ─── Who it is for ─── */}
               <div className={cardClass}>
                 <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-                  <Detail label="Quotation requested from" value={request.vendorName} />
                   <Detail label="Request no." value={request.reqNo} />
                   {request.replyBy && <Detail label="Please reply by" value={formatDay(request.replyBy)} />}
-                  {request.contact?.name || request.contact?.email ? (
-                    <div>
-                      <dt className="text-xs font-semibold tracking-wide text-gray-500 uppercase">Your contact at Hema</dt>
-                      <dd className="mt-1 text-sm font-medium break-words text-gray-900">
-                        {request.contact?.name}
-                        {request.contact?.name && request.contact?.email ? ' · ' : ''}
-                        {request.contact?.email && (
-                          <a href={`mailto:${request.contact.email}`} className="text-brand-600 hover:underline">
-                            {request.contact.email}
-                          </a>
-                        )}
-                      </dd>
-                    </div>
-                  ) : null}
                 </dl>
                 {request.message && (
                   <div className="mt-5 rounded-xl bg-brand-50 p-4">
@@ -484,15 +541,6 @@ export function QuoteForm() {
                 />
               ) : (
                 <form onSubmit={submit} noValidate className="space-y-6">
-                  {request.submitted && (
-                    <div className="flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm text-gray-800">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-                      <p>
-                        You sent a quotation on {formatMoment(request.submitted.lastAt)}. Sending again replaces it.
-                      </p>
-                    </div>
-                  )}
-
                   {/* ─── Charges ─── */}
                   <div className={cardClass}>
                     <h2 className="text-xl font-bold text-gray-900">Your charges</h2>
@@ -827,7 +875,7 @@ export function QuoteForm() {
 
                     <button
                       type="submit"
-                      disabled={sending}
+                      disabled={sending || unchanged}
                       className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3 text-base font-semibold text-white transition-all hover:bg-brand-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-10"
                     >
                       {sending ? (
@@ -835,8 +883,11 @@ export function QuoteForm() {
                       ) : (
                         <Send className="h-4 w-4" />
                       )}
-                      {sending ? 'Sending…' : request.submitted ? 'Send revised quotation' : 'Send quotation'}
+                      {sending ? 'Sending…' : request.submitted ? 'Update quotation' : 'Send quotation'}
                     </button>
+                    {unchanged && (
+                      <p className="mt-2 text-sm text-gray-500">Change a value above to send an updated quotation.</p>
+                    )}
                   </div>
                 </form>
               )}
