@@ -68,24 +68,23 @@ const galleries: Gallery[] = [
   {
     name: 'Product Development Lab',
     description: 'Process development and scale-up of new API molecules',
-    cover: '/images/infrastructure/product-dev-1.jpg',
+    cover: '/images/infrastructure/product-development-lab-1.webp',
     photos: [
-      { src: '/images/infrastructure/product-dev-1.jpg', alt: 'Product development laboratory workstation' },
-      { src: '/images/infrastructure/product-dev-2.jpg', alt: 'Process development glassware and instrumentation' },
+      { src: '/images/infrastructure/product-development-lab-1.webp', alt: 'Product development lab with workbenches and stirrer stands' },
+      { src: '/images/infrastructure/product-development-lab-2.webp', alt: 'Lab bench with weighing balance and glassware, fume hoods behind' },
       { src: '/images/infrastructure/product-dev-3.jpg', alt: 'Laboratory-scale reaction setup' },
-      { src: '/images/infrastructure/product-dev-4.jpg', alt: 'Analytical bench in the product development lab' },
-      { src: '/images/infrastructure/product-dev-5.jpg', alt: 'Product development lab equipment' },
+      { src: '/images/infrastructure/product-development-lab-3.webp', alt: 'Analytical instrument room in the product development lab' },
     ],
   },
   {
     name: 'R&D Lab',
     description: 'Research and analytical development for new chemistries',
-    cover: '/images/infrastructure/rd-1.jpg',
+    cover: '/images/infrastructure/rd-lab-1.webp',
     photos: [
-      { src: '/images/infrastructure/rd-1.jpg', alt: 'Research and development laboratory' },
+      { src: '/images/infrastructure/rd-lab-1.webp', alt: 'Research and development laboratory with analysts at work' },
       { src: '/images/infrastructure/rd-2.jpg', alt: 'R&D analytical instrumentation' },
       { src: '/images/infrastructure/rd-3.jpg', alt: 'Research lab workbench and apparatus' },
-      { src: '/images/infrastructure/rd-4.png', alt: 'R&D laboratory facility' },
+      { src: '/images/infrastructure/rd-lab-2.webp', alt: 'R&D team working at computers and instruments' },
     ],
   },
 ]
