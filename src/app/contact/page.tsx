@@ -11,6 +11,7 @@ import {
   CheckCircle, AlertCircle, Briefcase, Globe, ShoppingCart
 } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { CONTACT } from '@/lib/constants'
 
 function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -34,7 +35,7 @@ const departments: {
     title: 'Strategy & Business Development',
     contacts: [
       { email: 'jignesh@hemapharma.com', phone: '+91 95379 36912' },
-      { email: 'office@hemapharma.com', phone: '+91 93161 07473' },
+      { email: 'office@hemapharma.com', phone: '+91 92271 31189' },
     ],
     color: 'bg-brand-50 text-brand-500',
   },
@@ -54,7 +55,7 @@ const departments: {
     icon: ShoppingCart,
     title: 'Procurement & Sourcing',
     contacts: [
-      { email: 'office@hemapharma.com', phone: '+91 93161 07473' },
+      { email: 'office@hemapharma.com', phone: '+91 92271 31189' },
       { email: 'purchase@hemapharma.com' },
     ],
     color: 'bg-amber-50 text-amber-600',
@@ -75,12 +76,30 @@ const contactSchema = z.object({
 
 type ContactForm = z.infer<typeof contactSchema>
 
+/** An email with everything the visitor typed, for when the form can't be sent */
+function emailLink(data: ContactForm) {
+  const subject = `Website inquiry from ${data.company}`
+  const body = [
+    `Name: ${data.name}`,
+    `Email: ${data.email}`,
+    `Company: ${data.company}`,
+    `Country: ${data.country}`,
+    `Department: ${data.department}`,
+    `Product: ${data.product || '-'}`,
+    '',
+    data.message,
+  ].join('\r\n')
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
 export default function ContactPage() {
   const searchParams = useSearchParams()
   const productParam = searchParams.get('product') || ''
   const typeParam = searchParams.get('type') || ''
 
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  // Why the last send failed, and an email link holding the same message
+  const [failure, setFailure] = useState({ reason: '', email: '' })
 
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<ContactForm>({
     defaultValues: {
@@ -93,10 +112,15 @@ export default function ContactPage() {
     // Hidden honeypot field: real visitors never tick it, spam bots often do
     if (data.botcheck) return
 
+    const fail = (reason: string) => {
+      setFailure({ reason, email: emailLink(data) })
+      setSubmitStatus('error')
+    }
+
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
     if (!accessKey) {
       console.error('NEXT_PUBLIC_WEB3FORMS_KEY is not set, so the contact form cannot send')
-      setSubmitStatus('error')
+      fail('The form is not available at this address.')
       return
     }
 
@@ -124,10 +148,17 @@ export default function ContactPage() {
         setSubmitStatus('success')
         reset()
       } else {
-        setSubmitStatus('error')
+        console.error('Contact form was refused', res.status, result)
+        fail(
+          res.status === 429
+            ? 'Too many messages were sent in a short time.'
+            : `The mail service did not accept it (code ${res.status}).`
+        )
       }
-    } catch {
-      setSubmitStatus('error')
+    } catch (error) {
+      // The request never got an answer: offline, or stopped by a blocker or firewall
+      console.error('Contact form could not reach the mail service', error)
+      fail('Your browser or network blocked the connection. An ad or privacy blocker can cause this.')
     }
   }
 
@@ -226,9 +257,14 @@ export default function ContactPage() {
                     {/* Honeypot for spam bots, hidden from people and screen readers */}
                     <input type="checkbox" {...register('botcheck')} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                     {submitStatus === 'error' && (
-                      <div className="flex items-center gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700">
-                        <AlertCircle className="h-4 w-4 shrink-0" />
-                        Something went wrong. Please try again or email us directly.
+                      <div role="alert" className="flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <div>
+                          <p>Your message was not sent. {failure.reason}</p>
+                          <a href={failure.email} className="mt-1 inline-block font-semibold underline hover:text-red-900">
+                            Send it by email instead
+                          </a>
+                        </div>
                       </div>
                     )}
 
@@ -307,7 +343,7 @@ export default function ContactPage() {
                 {/* Google Maps */}
                 <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29631.5!2d73.0152!3d21.6264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be024eb39d87f21%3A0x4e30dea47e66a5e7!2sAnkleshwar%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3712!2d73.0450441!3d21.6237754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be023e690d70849%3A0xc0ce8786f03b66c5!2sHema%20Pharmaceuticals!5e0!3m2!1sen!2sin!4v1700000000000"
                     width="100%"
                     height="350"
                     style={{ border: 0 }}
@@ -341,8 +377,8 @@ export default function ContactPage() {
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone className="h-5 w-5 text-brand-500 shrink-0" />
-                      <a href="tel:+919316107473" className="text-sm text-gray-600 hover:text-brand-500 transition-colors">
-                        +91 93161 07473
+                      <a href="tel:+919227131189" className="text-sm text-gray-600 hover:text-brand-500 transition-colors">
+                        +91 92271 31189
                       </a>
                     </div>
                   </div>
